@@ -27,7 +27,7 @@ def resource_line(values):
 
 def task_tables(domains):
     for clock, group in domains.items():
-        yield f"## {escape(clock.title()).replace(chr(10), " ").replace(chr(13), " ")}"
+        yield "## " + escape(clock.title()).replace("\r", " ").replace("\n", " ")
         rows = group["tasks"]
         yield table(["Planned", "Submitted", "Valid", "Window", "Occupied", "Verified", "Tasks/s"],
                     [[group["planned"], group["submitted"], len(rows), ms(group["window_ns"]),

@@ -11,6 +11,10 @@ identified weaknesses in geometry and source parsing, review timing,
 generation denominators, early failure handling and mock record provenance.
 The new suite includes regressions for these cases.
 
+The initial Python 3.11 CI run caught a nested quote in the report
+heading that required Python 3.12 syntax. Simplifying the expression
+preserved the report byte for byte.
+
 Cloud Linux Python 3.12.14 passed all 660 tests. Assignment 001 and 002
 reports regenerated unchanged, the Assignment 003 offline demo succeeded
 and the Assignment 004 Markdown matched the snapshot. Profiled JSON and
