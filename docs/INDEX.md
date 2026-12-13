@@ -2,6 +2,7 @@
 
 ## Current operative documents
 
+- [Assignment 003 instrumentation](instrumentation/README.md) documents event capture, offline evidence imports, verification and the [public PR #41 snapshot](instrumentation/pr41.json).
 - [Assignment 002 frameworks](frameworks/README.md), [synthetic protocol](frameworks/PROTOCOL.md) and [comparative measurements](frameworks/RESULTS.md) document isolated development candidates.
 - [Foundational reassessment](validation/ASSESSMENT.md), [synthetic measurements](validation/RESULTS.md) and [decision register](validation/DECISIONS.md) cover the interpretation limits of RR and experimental eTPS.
 - [Development ledger](DEVELOPMENT_LEDGER.md) records the Cloud validation changes and reproduction steps.

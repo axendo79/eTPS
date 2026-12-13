@@ -6,6 +6,16 @@ Research into user reconstruction burden and model generation throughput.
 
 The preserved code baseline is `ea51ce82e011c7e65bdc43e9d5af923cdcec4897`. Its audit identified measurement defects; passing its self-tests does not establish benchmark validity. See [implementation limitations](docs/V0.1_STATUS.md).
 
+## Experimental workflow instrumentation
+
+Run `python -B -m experiments.instrumentation --demo` to check PR #41's
+public report and exercise the recorder with disposable synthetic data.
+The [instrumentation guide](docs/instrumentation/README.md) covers controller
+events, independent artifact checks and offline imports for explicitly
+authorized Codex exports, GitHub evidence and local API telemetry.
+Observed fields, derived measurements and unavailable values remain distinct.
+GitHub activity alone cannot establish task duration or autonomous completion.
+
 ## Experimental measurement frameworks
 
 Run `python -B -m experiments.frameworks` to reproduce the [synthetic

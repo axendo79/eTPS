@@ -1,5 +1,20 @@
 # Development ledger
 
+## 2026-12-12 — Assignment 003
+
+Cloud branch `cloud/etps-instrumentation-003` starts at the verified PR #41
+head `22ac139124d447c995f97a39ae3c7c114213872b`. Commit `3abbfa2` adds
+the recorder, explicit offline adapters, artifact predicates, disposable
+demo and tests. The [guide](instrumentation/README.md) records scope,
+reproduction commands and remaining decisions. The [public evidence](instrumentation/pr41.json)
+was projected from the GitHub PR and commit-scoped Actions metadata.
+The replay timer belongs only to the current local check.
+
+Codex authored the implementation and synthetic observations. Cloud Linux
+Python 3.12.14 passed all 635 tests including 23 new methods. No private
+session files, protected evaluation inputs, live model evaluations, production
+schema changes or historical rescoring were used.
+
 ## 2026-12-12 — Assignment 002
 
 Branch `cloud/etps-frameworks-002` starts at the verified PR #40 head

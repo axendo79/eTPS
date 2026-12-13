@@ -79,6 +79,15 @@ for C. Only the comparison and report layers associate results with policy
 names. No production import, live adapter, database migration or rescore
 is required.
 
+[Assignment 003](docs/instrumentation/README.md) adds
+[experiments/instrumentation](experiments/instrumentation/). A caller-owned
+controller stream records monotonic task events. Separate adapters project
+authorized files into source-specific observations. Only an explicit task and
+request match reconciles API counters. A trusted policy checks the delivered
+artifact separately. Task reports reuse interval unions and finite-choice
+diagnostics from Assignment 002 without constructing artificial trials.
+There is no production import, discovery service or live provider call.
+
 ## Scope boundaries
 
 The standalone [opt-in answer contract](docs/v0.2/ANSWER_CONTRACT.md) supplies
