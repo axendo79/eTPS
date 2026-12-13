@@ -89,6 +89,23 @@ def declared_fields(value, allowed, path, authoring, findings):
         findings.append({"code": "legacy_metadata_shape", "path": path + ".metadata"})
 
 
+def _share_path(edges, users):
+    """In an acyclic policy, a user reached from any user's successor is a distinct grant."""
+    if len(users) < 2:
+        return False
+    targets = set(users)
+    pending = [n for u in users for n in edges[u]]
+    seen = set()
+    while pending:
+        node = pending.pop()
+        if node in targets:
+            return True
+        if node not in seen:
+            seen.add(node)
+            pending.extend(edges[node])
+    return False
+
+
 def validate(manifest, *, authoring=True):
     mapping(manifest, "manifest", ("unit", "nodes", "obligations", "start"))
     findings = []
@@ -319,8 +336,10 @@ def validate(manifest, *, authoring=True):
     for key, node in nodes.items():
         if node["kind"] == "user" and node["spans"]:
             recovery_targets.setdefault(node["failure"], set()).add(key)
-    reachable_recoveries = {failure: reachable(failure, targets)
-                            for failure, targets in recovery_targets.items()}
+    reachable_recoveries = {}
+    for failure, targets in recovery_targets.items():
+        direct = targets.intersection(edges[failure])
+        reachable_recoveries[failure] = direct | reachable(failure, targets - direct)
     for key, node in nodes.items():
         if node["kind"] == "user":
             for oid in {span[2] for span in node["spans"]}:
@@ -336,19 +355,30 @@ def validate(manifest, *, authoring=True):
                 grants.setdefault((failure, oid), []).append(key)
     # Diagnostic only: removing the failure probe reveals any route from start
     # that bypasses it. Runtime still requires an observed eligible failure.
+    # A non-start recovery with no other predecessor cannot bypass its probe.
+    possible = {manifest["start"]}
+    if recovery_targets:
+        for source, destinations in edges.items():
+            for destination in destinations:
+                target = nodes[destination]
+                if target["kind"] == "user" and target["spans"] and target["failure"] != source:
+                    possible.add(destination)
     for failure, targets in recovery_targets.items():
-        for key in sorted(reachable(manifest["start"], targets, blocked=failure, include_source=True)):
+        candidates = targets & possible
+        for key in sorted(reachable(manifest["start"], candidates, blocked=failure, include_source=True)):
             findings.append({"code": "recovery_failure_not_dominating", "node": key, "failure": failure})
     for (failure, oid), users in grants.items():
+        if not _share_path(edges, users):
+            continue
+        # New authoring needs a verdict only. Legacy replay exposes every pair
+        # in declaration order, including disconnected or stale authorizations.
+        require(not authoring, "duplicate recovery authorization on a common path")
         linked = {left: reachable(left, set(users) - {left}) for left in users}
         for i, left in enumerate(users):
             for right in users[i + 1:]:
                 if right in linked[left] or left in linked[right]:
                     findings.append({"code": "duplicate_recovery_authorization", "failure": failure,
                                      "obligation": oid, "nodes": [left, right]})
-    if authoring:
-        require(not any(f["code"] == "duplicate_recovery_authorization" for f in findings),
-                "duplicate recovery authorization on a common path")
     digest(manifest)  # Reject unserializable/nonfinite/invalid-Unicode declarations.
     return findings
 

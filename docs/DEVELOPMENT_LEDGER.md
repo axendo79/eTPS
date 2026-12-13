@@ -1,5 +1,13 @@
 # Development ledger
 
+## 2026-12-13 — 007 dense recovery validation
+
+Branch `cloud/etps-graph-007` starts at #45 head `0bdfc16`. Codex optimized
+graph searches and added an independent closure oracle and a bounded
+[scaling probe](RECOVERY_GRAPH.md). Review found zero mismatches across
+5,000 generated old/new comparisons. All 695 local tests passed. Legacy duplicate output can still be
+quadratic. No scoring, admission or persistence semantics changed.
+
 ## 2026-12-13 — 006 application recovery
 
 Cloud branch `cloud/etps-run-recovery-006` starts at PR #44 head
