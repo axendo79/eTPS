@@ -23,7 +23,7 @@ Open `../etps-trial-01/index.html` locally. It contains the full report with
 no network or script requirements. `report.json` preserves exact fractions,
 per-attempt calls, monotonic intervals, session IDs and field availability.
 The same directory contains accepted deliveries as text or ASCII STL. Only
-verified artifacts are copied out. Use `sha256` on the terminal attempt to
+verified artifacts are exported as standalone files. Use `sha256` on the terminal attempt to
 check each file. A completed CLI invocation means a report was written.
 Check task states and missing evidence before interpreting it.
 
@@ -32,6 +32,40 @@ are optional capabilities. Missing either leaves affected slots unavailable
 and withholds the complete rate. The [saved pair](pair.stl) lets the suite
 check a measured delivery even without the engine. A missing binary cannot
 establish new rendering performance.
+
+## Check and recover new runs
+
+Assignment 006 writes `tasks.jsonl` exclusively in a new directory. Each
+LF-terminated frame extends a SHA-256 chain over the preceding digest and
+canonical JSON bytes. The controller writes the fixed plan, context and
+start, then flushes each completed task with fsync before recording the
+window end. The window therefore includes checkpoint overhead. Earlier
+Assignment 005 observations have no journal and cannot be fully recovered.
+They remain unchanged. Do not pool timings across versions.
+
+```sh
+python -B -m experiments.applications --check ../etps-trial-01
+python -B -m experiments.applications --recover ../etps-trial-01 ../recovered-01
+python -B -m experiments.applications --check ../recovered-01
+```
+
+Use the producing code revision. Neither offline operation starts workers,
+models, mock requests or OpenSCAD. Check replays the receipts, compares
+every file byte for byte and rejects unexpected entries. Recovery writes
+a fresh directory. It can replace missing rendered files, never the source.
+It requires a valid header and start frame. It ignores an unterminated
+last frame on an interrupted run. Damaged complete frames fail validation.
+Only fully recorded tasks survive. A crash during a task cannot be resumed.
+A missing end leaves elapsed time, occupancy and goodput unavailable.
+The receipt says `partial` or `closed` and gives the final frame digest.
+Closed describes recording completion, even when a capability was absent.
+
+The journal retains bounded development outputs, including rejected and
+intermediate bytes, to recheck digest, task predicate, retry sequence and
+clock consistency. Only verified artifacts become standalone files.
+Keep this mechanism limited to disposable development evidence. A local
+digest detects inconsistency. A party able to replace the entire directory
+can write a new chain. Keep independent evidence for any future claims.
 
 ## One measured Cloud run
 
@@ -67,8 +101,8 @@ results cannot estimate agent productivity or rank storage systems.
 
 - The fixed plan, predicates and retry schedule are code in the trusted
   checkout. A task owns a random session ID across process launches and
-  retries. The report persists the ID. Stores are disposable. There is no
-  resumption of a controller killed before it emits a report.
+  retries. The report persists the ID. Stores are disposable. A stopped controller
+  can recover recorded tasks without resuming execution.
 - Each attempt has a fresh temporary working directory and minimal child
   environment. Commands are the running interpreter in isolated mode with
   the fixed [worker](../../experiments/applications/worker.py), or the

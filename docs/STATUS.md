@@ -1,5 +1,14 @@
 # eTPS v0.2 status
 
+## Assignment 006 application recovery (2026-12-13)
+
+The application CLI now records per-task evidence, verifies bundles and
+recovers completed slots into a fresh directory without running programs.
+A pre-journal summary could accept a relabeled exit-9 failure. The new
+checks reject that contradiction. Only new journals can recheck delivered
+bytes. See [recovery limits](applications/README.md#check-and-recover-new-runs)
+and [current backlog](DEVELOPMENT_BACKLOG.md).
+
 ## Assignment 005 practical applications (2026-12-13)
 
 The [executable harness](applications/README.md) observed nine verified

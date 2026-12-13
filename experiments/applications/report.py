@@ -12,18 +12,11 @@ from .harness import run
 from .telemetry import ROUTES, mock_projections
 
 
-def collect(artifacts=None):
-    measured = run()
+def context():
     slots, submissions = development()
     example = Controller(slots, [Window("project", 0, 10000*MS)])
     for submission in submissions:
         example.submit(submission)
-    for row in measured["tasks"]:
-        for attempt in row["attempts"]:
-            if "artifact_base64" in attempt:
-                raw = base64.b64decode(attempt.pop("artifact_base64"), validate=True)
-                if artifacts is not None:
-                    artifacts[row["task"]] = raw
     return {
         "runtime": dict(python=sys.version.split()[0], platform=sys.platform, sqlite=sqlite3.sqlite_version),
         "scope": "public deterministic software only",
@@ -32,10 +25,25 @@ def collect(artifacts=None):
         "derived": ["durations", "digests", "acceptance", "mesh volume", "occupied time", "goodput"],
         "unavailable": ["human effort", "agent autonomy", "device energy", "GPU utilization",
                         "real model usage", "isolated STL serialization time"],
-        "applications": measured,
         "synthetic_workflow_only": example.report()["project"]["tasks"],
         "in_process_mocks_only": mock_projections(),
     }
+
+
+def assemble(metadata, measured, artifacts=None):
+    for row in measured["tasks"]:
+        for attempt in row["attempts"]:
+            for call in attempt["calls"]:
+                call.pop("output_b64", None)
+            if attempt["state"] == "verified" and "artifact_base64" in attempt:
+                raw = base64.b64decode(attempt.pop("artifact_base64"), validate=True)
+                if artifacts is not None:
+                    artifacts[row["task"]] = raw
+    return dict(metadata, applications=measured)
+
+
+def collect(artifacts=None):
+    return assemble(context(), run(), artifacts)
 
 
 def show(value):
@@ -82,11 +90,14 @@ details{margin:1rem 0}p{max-width:88ch}tr:hover{background:#eef9f8}
 <h1>What finished and what it cost</h1>
 <p>One Cloud-compatible development run. Real child processes, public inputs and a fixed plan.
 No live model, human productivity estimate or system ranking. A dash means unavailable or inapplicable.</p>"""]
-    cards = [(str(app["verified_observed"]) + " / " + str(len(rows)), "verified / planned"),
+    cards = [(str(app["verified_observed"]) + " / " + str(app.get("planned", len(rows))), "verified / planned"),
              (ms(app["elapsed_ns"]), "full window · ms"), (ms(app["occupied_ns"]), "occupied · ms"),
              (None if rate is None else f"{float(number(rate)):.3f}", "verified tasks/s")]
     output.append('<div class="cards">' + "".join(f"<div><b>{show(v)}</b>{label}</div>"
                                                     for v, label in cards) + "</div>")
+    if app.get("interrupted"):
+        output.append("<p><strong>Interrupted run.</strong> Only fully recorded slots are shown. "
+                      "The full window and rate are unavailable.</p>")
     if app["unavailable"]:
         output.append("<p>Complete rate withheld for missing evidence from "
                       + show(", ".join(app["unavailable"])) + ".</p>")

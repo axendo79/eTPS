@@ -1,26 +1,26 @@
-"""Run the fixed development plan once and write a fresh local report directory."""
+"""Run the fixed application plan or check and recover an existing journal offline."""
 import argparse
 from pathlib import Path
 
-from experiments.instrumentation.evidence import encode
-from .report import collect, html
+from .bundle import check, create
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("directory", type=Path)
+    parser.add_argument("directory", type=Path, help="fresh output directory, or existing report for --check")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--check", action="store_true", help="replay and compare every file without execution")
+    mode.add_argument("--recover", metavar="SOURCE", type=Path, help="render from SOURCE without execution")
     args = parser.parse_args()
-    args.directory.mkdir(exist_ok=False)
-    artifacts = {}
-    data = collect(artifacts)
-    for task, raw in artifacts.items():
-        ext = ".stl" if task.startswith("cad") else ".txt"
-        with (args.directory / (task + ext)).open("xb") as artifact:
-            artifact.write(raw)
-    for name, text in (("report.json", encode(data)+"\n"), ("index.html", html(data))):
-        with (args.directory / name).open("x", encoding="utf-8", newline="\n") as stream:
-            stream.write(text)
-    print("Report written to", args.directory / "index.html")
+    try:
+        if args.check:
+            print("Consistent bundle", check(args.directory))
+        else:
+            create(args.directory, args.recover)
+            print("Report written to", args.directory / "index.html")
+    except (OSError, ValueError, TypeError, LookupError, ArithmeticError, RecursionError, AttributeError) as exc:
+        parser.exit(1, f"Report operation failed ({type(exc).__name__}). "
+                       "Check inputs and use a fresh destination for recovery.\n")
 
 
 if __name__ == "__main__":

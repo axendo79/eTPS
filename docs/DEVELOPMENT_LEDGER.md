@@ -1,5 +1,19 @@
 # Development ledger
 
+## 2026-12-13 — 006 application recovery
+
+Cloud branch `cloud/etps-run-recovery-006` starts at PR #44 head
+`664fbe79bc29c20b91b13c4d523d553d006d7dbd`. Codex added a chained
+task journal, offline check and recovery into fresh directories. Review
+reproduced false credit after relabeling a failed process, export loss,
+unverified output extraction and cleanup errors. Regression coverage
+includes inconsistent receipts with recomputed hashes, failed rendering
+and late I/O errors. The local suite passed 691 tests and the final
+application checks passed with and without the approved CAD executable.
+See [recovery](applications/README.md#check-and-recover-new-runs) and
+[the prioritized backlog](DEVELOPMENT_BACKLOG.md). No historical
+observation or accepted measurement changed.
+
 ## 2026-12-13 — Assignment 005
 
 Cloud branch `cloud/etps-applications-005` starts at PR #43 head

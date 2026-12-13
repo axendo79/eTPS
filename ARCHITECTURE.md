@@ -108,6 +108,13 @@ mock inference responses. The optional pinned Nyx client has a separate
 entry point, store and evidence record. Neither its timings nor the mock
 responses feed application goodput.
 
+[Assignment 006](docs/applications/README.md#check-and-recover-new-runs)
+adds a development-only task journal. A single controller serializes worker
+results and records a final clock boundary. Offline verification rechecks
+the schedule, exits, delivery bytes and task predicates before rebuilding
+reports. Missing final boundaries suppress full-window rates. This format
+is separate from the v0.2 SQLite journal.
+
 ## Scope boundaries
 
 The standalone [opt-in answer contract](docs/v0.2/ANSWER_CONTRACT.md) supplies
