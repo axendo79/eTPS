@@ -62,6 +62,8 @@ def codex(records, *, authorized=False):
                 require(all(natural(v) for v in values.values()), "bad_usage")
                 if values:
                     snapshots.append(values)
+                else:
+                    skipped += 1
             else:
                 skipped += 1
         else:
@@ -129,6 +131,34 @@ def github(bundle):
     return out
 
 
+def completion_usage(response, *, legacy_text=False):
+    """Validate final choices before accepting optional usage. Discard response text."""
+    if "error" not in response:
+        choices = response.get("choices")
+        require(response.get("object") != "chat.completion.chunk" and type(choices) is list
+                and choices, "not_a_final_completion")
+        text = (legacy_text and response.get("object") in (None, "text_completion")
+                and all(type(c) is dict and "message" not in c and type(c.get("text")) is str for c in choices))
+        require(text or response.get("object") != "text_completion", "wrong_completion_shape")
+        for choice in choices:
+            require(type(choice) is dict and "delta" not in choice, "stream_chunk")
+            require(text or type(choice.get("message")) is dict, "bad_choice")
+            if not text or "finish_reason" in choice:
+                reason = choice.get("finish_reason")
+                require(type(reason) is str and reason.strip(), "incomplete_choice")
+    usage = response.get("usage")
+    require(usage is None or type(usage) is dict, "bad_usage")
+    return {} if usage is None else usage
+
+
+def check_ollama(response):
+    require(response.get("done") is True, "stream_chunk")
+    prompt, decode, total = (response.get(key) for key in
+                             ("prompt_eval_duration", "eval_duration", "total_duration"))
+    require(all(n is None or natural(n) for n in (prompt, decode, total)), "bad_duration")
+    require(total is None or (prompt or 0) + (decode or 0) <= total, "bad_duration")
+
+
 def local_api(records):
     """One explicitly identified final response per request. Never sum streaming chunks."""
     seen, rows, provider = set(), [], None
@@ -141,19 +171,12 @@ def local_api(records):
         response = item["response"]
         require(isinstance(response, dict), "bad_response")
         if provider == "ollama":
-            require(response.get("done") is True or "error" in response, "stream_chunk")
+            if "error" not in response:
+                check_ollama(response)
             values = (response.get("prompt_eval_count"), response.get("eval_count"),
                       response.get("eval_duration"), response.get("total_duration"))
         elif provider == "openai-compatible":
-            require("error" in response or (
-                isinstance(response.get("choices"), list)
-                and response.get("object") != "chat.completion.chunk"
-                and all(isinstance(c, dict) and "delta" not in c for c in response["choices"])),
-                "not_a_final_completion")
-            usage = response.get("usage")
-            if usage is None:
-                usage = {}
-            require(isinstance(usage, dict), "bad_usage")
+            usage = completion_usage(response, legacy_text=True)
             values = (usage.get("prompt_tokens"), usage.get("completion_tokens"), None, None)
         else:
             raise ValueError("unsupported_api")
@@ -186,7 +209,8 @@ def match_usage(events, records, projection):
     calls = [r for r in events if r["type"] == "generation"]
     ids = [r.get("request_id") for r in calls]
     task = events[0]["task"]
-    if (not calls or None in ids or any(r.get("task") != task for r in records)
+    if (not calls or None in ids or len(ids) != len(set(ids)) or len(records) != len(ids)
+            or any(r.get("task") != task for r in records)
             or set(ids) != {r["request_id"] for r in records}):
         return missing("no_exact_task_and_request_match")
     usage = dict(zip((r["request_id"] for r in records), projection["responses"]["value"], strict=True))

@@ -161,6 +161,26 @@ timings and opaque IDs in a journal can be sensitive.
   generation event. The importer checks exact request sets and overlapping
   token fields. It never adds the same usage twice or silently fills gaps.
 
+### Final response checks
+
+Assignment 008 shares the final chat and Ollama timing checks with
+[application telemetry](../applications/README.md#inference-and-future-evaluation).
+Chat choices require a message object and nonblank finish reason. Usage can
+be absent or null. The older local file importer still accepts untagged or
+`text_completion` text-only lists without a finish reason when it was never
+supplied. Explicit null reasons, mixed shapes, empty choices and deltas fail.
+On error rows the file importer retains reported usage and the error flag
+without response text or decode throughput. The application API accepts
+successful final responses only.
+
+If total server time is supplied, known Ollama prompt and evaluation
+durations together must fit within it. Missing intervals stay missing.
+Duplicate journal request IDs cannot produce a successful one-to-one join.
+Codex usage snapshots without any supported counter count as unprojected.
+Numeric overflow in JSON input fails before it reaches a report. These
+checks concern experimental offline imports. They leave accepted v0.2
+telemetry and pending bridge mapping decisions unchanged.
+
 ## V, G and C projections
 
 Every metric reports a status and value. **Observed** identifies a direct

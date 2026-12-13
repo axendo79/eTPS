@@ -4,7 +4,7 @@ import json
 import math
 from time import monotonic_ns
 
-from experiments.instrumentation.adapters import codex
+from experiments.instrumentation.adapters import check_ollama, codex, completion_usage
 from experiments.instrumentation.evidence import (derived, identifier, lines, missing, natural,
                                                    observed, parse, read, require)
 
@@ -45,7 +45,7 @@ def project(provider, request, response, *, client_ns=None, sample=None):
                     derived(Fraction(str(value))*scale, source + " converted to ns"))
 
     if provider == "ollama":
-        require(response.get("done") is True, "stream chunk")
+        check_ollama(response)
         for field, key in (("prompt_eval_count", "prompt_tokens"), ("eval_count", "output_tokens"),
                            ("prompt_eval_duration", "prompt_ns"), ("eval_duration", "generation_ns"),
                            ("total_duration", "server_ns")):
@@ -59,12 +59,7 @@ def project(provider, request, response, *, client_ns=None, sample=None):
         number(times, "prompt_ms", "prompt_ns", 10**6)
         number(times, "predicted_ms", "generation_ns", 10**6)
     else:
-        choices = response.get("choices")
-        require(response.get("object") != "chat.completion.chunk" and type(choices) is list and choices
-                and all(type(c) is dict and type(c.get("message")) is dict and "delta" not in c
-                        and type(c.get("finish_reason")) is str and c["finish_reason"] for c in choices), "nonfinal")
-        usage = response.get("usage", {})
-        require(type(usage) is dict)
+        usage = completion_usage(response)
         number(usage, "prompt_tokens", "prompt_tokens")
         number(usage, "completion_tokens", "output_tokens")
         if provider == "lm-studio":
@@ -73,12 +68,8 @@ def project(provider, request, response, *, client_ns=None, sample=None):
             number(stats, "tokens_per_second", "reported_tps")
             number(stats, "time_to_first_token", "ttft_ns", 10**9)
             number(stats, "generation_time", "generation_ns", 10**9)
-    total = out["server_ns"]["value"]
-    if total is not None:
-        require(sum(out[k]["value"] or 0 for k in ("prompt_ns", "generation_ns")) <= total,
-                "inconsistent server duration")
     if sample is not None:
-        require(sample.get("request_id") == request and sample.get("provider") == provider,
+        require(type(sample) is dict and sample.get("request_id") == request and sample.get("provider") == provider,
                 "foreign observer")
         for key in ("allocated_bytes", "vram_bytes", "retrieval_ns", "task_ns", "context_limit"):
             if key in sample:

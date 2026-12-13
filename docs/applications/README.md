@@ -214,6 +214,8 @@ subtract nested clocks to estimate pure serialization time.
 
 ## Inference and future evaluation
 
+See [shared final-response checks](../instrumentation/README.md#final-response-checks)
+for availability and compatibility details.
 The [offline telemetry projections](../../experiments/applications/telemetry.py)
 exercise four **in-process mock endpoints**. No HTTP client is present.
 The separate client interval measures only the mock call. Server fields
