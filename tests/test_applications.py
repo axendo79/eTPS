@@ -70,7 +70,7 @@ class Execution(unittest.TestCase):
     def test_interrupted_collection_suppresses_rate(self):
         r = self.run_data
         rows = deepcopy(r["tasks"])
-        rows[0].update(state="incomplete", units=None, attempts=[{"state": "incomplete"}])
+        rows[0].update(state="incomplete", units=None, mode=None, attempts=[{"state": "incomplete", "calls": []}])
         self.assertIsNone(h.summarize(rows, r["start_ns"], r["end_ns"])["goodput"])
 
     def test_timeout_and_missing_output(self):

@@ -2,6 +2,7 @@
 
 ## Current operative documents
 
+- [Readiness backlog and decision register](DEVELOPMENT_BACKLOG.md) tracks the current development stack and review gates.
 - [Assignment 005 applications](applications/README.md) documents the measured [Cloud run](applications/observations.json), [CAD sample](applications/pair.stl), [Nyx interoperability receipt](applications/nyx-smoke.json) and procedures for future authorized runs.
 - [Assignment 004 operations](operations/README.md) covers concurrent plans, independent verification, mock memory services, scoped telemetry and the [synthetic report](operations/RESULTS.md).
 - [Assignment 003 instrumentation](instrumentation/README.md) documents event capture, offline evidence imports, verification and the [public PR #41 snapshot](instrumentation/pr41.json).

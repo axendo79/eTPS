@@ -6,6 +6,11 @@ Research into user reconstruction burden and model generation throughput.
 
 The preserved code baseline is `ea51ce82e011c7e65bdc43e9d5af923cdcec4897`. Its audit identified measurement defects; passing its self-tests does not establish benchmark validity. See [implementation limitations](docs/V0.1_STATUS.md).
 
+See the [development backlog and decision register](docs/DEVELOPMENT_BACKLOG.md)
+for the current draft stack. New application reports support
+[offline verification and recovery](docs/applications/README.md#check-and-recover-new-runs)
+from their local task journals.
+
 ## Practical application evaluation
 
 Run `python -B -m experiments.applications ../etps-trial-01` to create

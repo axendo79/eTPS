@@ -1,0 +1,41 @@
+# Operational readiness backlog
+
+## Handoff and order
+
+Start from the newest verified draft head. Each successor targets its parent
+branch. Never infer adoption or merge permission from successful CI.
+Keep a single writer and use independent review on changed behavior.
+
+| Order | Work | Evidence or exit condition | State |
+| --- | --- | --- | --- |
+| 006 | Recoverable application evidence and replay integrity | Reproduce exit-9 relabeling and interrupted export. Recheck deliveries and failures without running children. | Implemented |
+| 007 | Bound dense recovery graph validation work | Preserve all legacy ordered findings and authoring rejections, check equivalence and scaling. | Next |
+| 008 | Align offline telemetry validation | Both import paths must reject malformed final responses and inconsistent intervals. Preserve legacy text evidence. | Ready |
+| 009 | Reproducible offline release preparation | Exercise from a clean location without installed project packages. Verify contents, doctor output and recovery. | Ready |
+
+## Review basis
+
+The starting candidate is [#44](https://github.com/axendo79/eTPS/pull/44)
+at `664fbe79bc29c20b91b13c4d523d553d006d7dbd`. All five CI jobs passed.
+The initial repository inventory covered the legacy scripts, scorer,
+intake, runners and storage, experimental packages, tools, CI, tests,
+audits, status, provenance and the [ledger](DEVELOPMENT_LEDGER.md).
+There was no tracked GAPS file, no open GitHub issue and no unresolved
+inline review thread on #40–44 at intake. The backlog draws on actual
+failures and the existing hardening notes. Private, protected or sealed
+materials remain outside review.
+
+## Consolidated maintainer decisions
+
+| Area | Decision that remains open | Current constraint |
+| --- | --- | --- |
+| Measurement | Ratify any new workload, acceptance, assistance, chance, latency or comparison policy independently of these mechanics. | Existing contracts remain in force. V, G and C are experimental. |
+| Custody | Appoint independent authors and reviewers for unseen data, acceptance records and intervention witnesses. Choose retention and attestation. | Development fixtures are public. Journal checks do not authenticate the operator. |
+| Memory | Approve bridge mapping and treatment of shared allocations, caches, retries and partial costs. | [#38](https://github.com/axendo79/eTPS/pull/38) and [#39](https://github.com/axendo79/eTPS/pull/39) are separate proposals. No mapping or allocation inferred. |
+| Execution | Approve future device-specific tools, telemetry, resource attribution, CAD profiles and model access. | No live inference, private histories, protected inputs or operational deployment. |
+| Release | Choose supported distribution, signing custody and review order of the draft stack. | No merge, publication of release assets or production adoption. |
+
+Joshua Holliday authors eTPS and develops Nyx. The same independent
+acceptance criteria must permit unfavorable results. See the
+[application review](applications/README.md#consolidated-maintainer-review)
+and [earlier operational decisions](operations/README.md#consolidated-maintainer-review).
