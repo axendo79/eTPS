@@ -1,5 +1,17 @@
 # eTPS v0.2 status
 
+## Assignment 004 operational measurement (2026-12-13)
+
+The [controller and adapters](operations/README.md) are experimental.
+The [synthetic report](operations/RESULTS.md) verifies four of five project
+slots in ten seconds. The external mock ties exact retrieval under equal
+delays and loses completion credit under excessive delay. Missing human
+coverage leaves completion mode unknown. These are programmed development
+conditions with independent artifact checks. No model, Nyx comparison,
+held-out evaluation or mechanical strength test was run. The author also
+develops Nyx. [Maintainer decisions](operations/README.md#consolidated-maintainer-review)
+remain open. Accepted contracts and historical results are unchanged.
+
 ## Assignment 003 workflow instrumentation (2026-12-12)
 
 The [experimental recorder and adapters](instrumentation/README.md) measure
