@@ -181,6 +181,18 @@ Numeric overflow in JSON input fails before it reaches a report. These
 checks concern experimental offline imports. They leave accepted v0.2
 telemetry and pending bridge mapping decisions unchanged.
 
+## Optional choice evidence
+
+A malformed imported choice payload invalidates Candidate C for the task.
+It cannot remove a verified artifact, a failure, occupied time or costs
+from V or G. An explicit null answer is a deferral. An absent answer is
+malformed. Missing or null forecasts retain the existing missing-confidence
+behavior. A missing or unmatched opportunity design remains unavailable.
+Capture and standalone journal validation still check choice fields.
+Unknown fields, invalid times, broken references and mixed task identities
+still invalidate the journal. The exception applies only to imported
+answer and forecast values inside otherwise well-formed events.
+
 ## V, G and C projections
 
 Every metric reports a status and value. **Observed** identifies a direct

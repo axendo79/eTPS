@@ -1,5 +1,13 @@
 # eTPS v0.2 status
 
+## Assignment 010 optional choice evidence (2026-12-13)
+
+An invalid imported forecast could hide the entire failed task and its
+duration. [Payload isolation](instrumentation/README.md#optional-choice-evidence)
+now preserves V/G outcomes and fails C independently. The recorder and
+structural checks remain strict. No scoring policy or historical result
+changed.
+
 ## Assignment 009 offline release preparation (2026-12-13)
 
 The [portable application preview](applications/KIT.md) built twice with

@@ -33,7 +33,14 @@ REFERENCES = {"retry": ("attempt_failed",), "rework": ("work", "rework"),
               "approval_resolved": ("approval_requested",)}
 
 
-def shape(row):
+def _choice_payload(row):
+    require("answer" in row and (row["answer"] is None or natural(row["answer"])), "bad_choice")
+    if row.get("forecast") is not None:
+        require(type(row["forecast"]) is list and all(natural(x) for x in row["forecast"]),
+                "bad_forecast")
+
+
+def shape(row, *, check_choice=True):
     kind = row["type"]
     require(isinstance(kind, str) and kind in FIELDS, "unsupported_event")
     require(row.keys() <= {"seq", "type", "at_ns", "task", *FIELDS[kind]}, "unexpected_field")
@@ -53,11 +60,8 @@ def shape(row):
         channels = row.get("coverage", [])
         require(type(channels) is list and all(isinstance(c, str) and c in CHANNELS for c in channels)
                 and len(channels) == len(set(channels)), "bad_coverage")
-    if kind == "choice":
-        require(row["answer"] is None or natural(row["answer"]), "bad_choice")
-        if row.get("forecast") is not None:
-            require(type(row["forecast"]) is list and all(natural(x) for x in row["forecast"]),
-                    "bad_forecast")
+    if kind == "choice" and check_choice:
+        _choice_payload(row)
     for field in ("start_ns", "bytes", "tokens", "before_tokens", "after_tokens",
                   "input_tokens", "output_tokens", "micro_usd"):
         require(field not in row or natural(row[field]), "invalid_counter")
@@ -84,13 +88,13 @@ class Recorder:
         return seq
 
 
-def validate(events):
+def validate(events, *, check_choices=True):
     require(events and events[0]["type"] == "started", "no_task_start")
     first = events[0]
     previous = first["at_ns"]
     consumed, requests = set(), set()
     for i, row in enumerate(events):
-        shape(row)
+        shape(row, check_choice=check_choices)
         kind = row["type"]
         require(row["seq"] == i and row["task"] == first["task"], "noncontiguous_or_mixed_task")
         require(row["at_ns"] >= previous, "clock_regressed")
@@ -176,6 +180,7 @@ def choices(events, policy):
         return missing("no_complete_choice_design")
     observations = []
     for r, spec in zip(rows, plan):
+        _choice_payload(r)
         q = spec["null_per_mille"]
         require(natural(q) and q < 1000, "invalid_null")
         forecast = r.get("forecast")
@@ -186,7 +191,9 @@ def choices(events, policy):
 
 def measure(records, *, policy=None, artifact=None):
     events = list(records)
-    validate(events)
+    # The sequence and field allowlist always apply. Imported optional answers
+    # and forecasts are checked inside the Candidate C error boundary below.
+    validate(events, check_choices=False)
     first, last = events[0], events[-1]
     if policy is not None:
         require(first["task"] == policy["task"], "wrong_policy_task")

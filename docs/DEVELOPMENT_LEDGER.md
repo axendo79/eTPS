@@ -1,5 +1,15 @@
 # Development ledger
 
+## 2026-12-13 — 010 choice payload isolation
+
+Branch `cloud/etps-choice-isolation-010` starts at #48 head `76e02a7`.
+Codex reproduced the loss of failed-task time before repair and added
+[controller and recorder tests](../tests/test_choice_isolation.py).
+Independent review exercised 1,008 combinations of outcomes, opportunity
+designs, answers and forecasts. All non-C report fields matched the valid
+control in that check. The calibration example also shows that pooled
+zero error can hide label-conditional errors.
+
 ## 2026-12-13 — 009 portable development kit
 
 Branch `cloud/etps-offline-kit-009` starts at #47 head `f90dd48`.
