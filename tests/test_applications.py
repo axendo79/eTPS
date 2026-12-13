@@ -94,11 +94,15 @@ class Execution(unittest.TestCase):
         self.assertIsNone(h.verify("extract", b'[["alpha, east",7],["zero",false]]', "id"))
         self.assertIsNone(h.verify("wrong", b'{"success":true}', "id"))
 
+    def test_unexecutable_renderer_is_unavailable(self):
+        with patch.object(h.os, "access", return_value=False):
+            self.assertFalse(h.cad_available())
+
     def test_missing_cad_is_not_zero(self):
         with patch.object(h, "SCAD", Path("nonexistent-cad-tool")):
             self.assertIsNone(h.run_task("cad")["units"])
 
-    @unittest.skipUnless(h.SCAD.is_file(), "no approved OpenSCAD installation")
+    @unittest.skipUnless(h.cad_available(), "no approved OpenSCAD installation")
     def test_real_geometry_retry_and_mutations(self):
         cad = self.tasks["cad"]
         self.assertEqual(cad["retries"], 1)

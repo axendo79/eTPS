@@ -1,5 +1,13 @@
 # eTPS v0.2 status
 
+## Assignment 009 offline release preparation (2026-12-13)
+
+The [portable application preview](applications/KIT.md) built twice with
+identical bytes on Cloud Linux. It ran, verified and recovered a report from
+a clean extraction. No package was deployed. FTS5 and the approved POSIX
+renderer remain optional. Release signing and supported targets remain
+[maintainer decisions](DEVELOPMENT_BACKLOG.md#consolidated-maintainer-decisions).
+
 ## Assignment 008 offline response validation (2026-12-13)
 
 The [shared final-response checks](instrumentation/README.md#final-response-checks)

@@ -1,5 +1,17 @@
 # Development ledger
 
+## 2026-12-13 — 009 portable development kit
+
+Branch `cloud/etps-offline-kit-009` starts at #47 head `f90dd48`.
+Codex implemented a deterministic ZIP builder with a fixed source list,
+isolated launcher, preflight and [operator guide](applications/KIT.md).
+Independent review prompted checks for executable availability, non-POSIX
+path handling and Windows redirects. Two local builds on Python 3.12.14
+matched SHA-256 `9dee442ae8a616259cc200c44bad950a8d4e66d57788c06fdff16b71305cc002`.
+Only the 009 source tree has this expected development digest. The
+relocated preview reproduced its own complete report after recovery.
+No release was uploaded or installed.
+
 ## 2026-12-13 — 008 offline telemetry compatibility
 
 Branch `cloud/etps-telemetry-008` starts at #46 head `2f76a62`. Codex

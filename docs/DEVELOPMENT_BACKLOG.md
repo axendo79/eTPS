@@ -10,8 +10,9 @@ Keep a single writer and use independent review on changed behavior.
 | --- | --- | --- | --- |
 | 006 | Recoverable application evidence and replay integrity | Reproduce exit-9 relabeling and interrupted export. Recheck deliveries and failures without running children. | [#45](https://github.com/axendo79/eTPS/pull/45) |
 | 007 | Bound dense recovery graph validation work | Preserve all legacy ordered findings and authoring rejections, check equivalence and scaling. | [#46](https://github.com/axendo79/eTPS/pull/46) |
-| 008 | Align offline telemetry validation | Both import paths must reject malformed final responses and inconsistent intervals. Preserve legacy text evidence. | Implemented |
-| 009 | Reproducible offline release preparation | Exercise from a clean location without installed project packages. Verify contents, doctor output and recovery. | Next |
+| 008 | Align offline telemetry validation | Both import paths must reject malformed final responses and inconsistent intervals. Preserve legacy text evidence. | [#47](https://github.com/axendo79/eTPS/pull/47) |
+| 009 | Reproducible offline release preparation | Exercise from a clean location without installed project packages. Verify contents, doctor output and recovery. | Implemented |
+| 010 | Keep optional confidence errors from hiding task failures | Reviewer reproduced two different V/G results from equally invalid forecasts. Preserve structural validation and isolate the payload. | Next |
 
 ## Review basis
 

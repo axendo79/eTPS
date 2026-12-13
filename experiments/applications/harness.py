@@ -33,6 +33,11 @@ PAPERS = [
 ]
 
 
+def cad_available():
+    """Only the approved POSIX path can supply the optional renderer."""
+    return os.name == "posix" and SCAD.is_file() and os.access(SCAD, os.X_OK)
+
+
 def child_env(folder):
     env = {key: str(folder) for key in ("HOME", "TMP", "TEMP", "TMPDIR", "USERPROFILE")}
     if os.name == "nt":
@@ -60,7 +65,7 @@ def _wait(proc, timeout):
 
 def _launch(folder, action, session, design=None):
     if action == "render" and design is not None:
-        if not SCAD.is_file():
+        if not cad_available():
             return {"action": action, "state": "unavailable"}
         (folder / "pair.scad").write_bytes(design.program())
         command = [str(SCAD), "--export-format", "asciistl", "-o", "result", "pair.scad"]
