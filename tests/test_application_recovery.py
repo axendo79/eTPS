@@ -50,9 +50,9 @@ class RecoveryTests(TestCase):
         self.assertNotIn("source_sha256", older["runtime"])
 
     def test_inventory_line_endings_and_source_change(self):
-        with TemporaryDirectory() as tmp, patch.object(provenance, "ROOT", Path(tmp)), \
+        with TemporaryDirectory() as tmp, patch.object(provenance, "ROOT", Path(tmp).resolve()), \
                 patch.object(provenance, "MODULES", {"lib": "fixture"}):
-            path = Path(tmp) / "lib/fixture.py"
+            path = provenance.ROOT / "lib/fixture.py"
             path.parent.mkdir()
             path.write_bytes(b"x = 1\r\n")
             windows = provenance.runtime()["source_sha256"]

@@ -13,7 +13,7 @@ Keep a single writer and use independent review on changed behavior.
 | 008 | Align offline telemetry validation | Both import paths must reject malformed final responses and inconsistent intervals. Preserve legacy text evidence. | [#47](https://github.com/axendo79/eTPS/pull/47) |
 | 009 | Reproducible offline release preparation | Exercise from a clean location without installed project packages. Verify contents, doctor output and recovery. | [#48](https://github.com/axendo79/eTPS/pull/48) |
 | 010 | Keep optional confidence errors from hiding task failures | Reviewer reproduced two different V/G results from equally invalid forecasts. Preserve structural validation and isolate the payload. | [#49](https://github.com/axendo79/eTPS/pull/49) |
-| 011 | Identify the producing source during offline replay | A 009 run checks cleanly after changing journal code. Report the difference without rescoring or invalidating earlier evidence. | [Implemented](applications/README.md#producing-source-and-environment) |
+| 011 | Identify the producing source during offline replay | A 009 run checks cleanly after changing journal code. Report the difference without rescoring or invalidating earlier evidence. | [#50](https://github.com/axendo79/eTPS/pull/50) |
 
 ## Restart checkpoint
 

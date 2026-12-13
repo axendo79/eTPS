@@ -9,6 +9,13 @@ inventory. Independent review caught foreign-checkout imports in the
 builder. Tests cover that mismatch, source changes, CRLF normalization,
 older journals, identity consistency and recovery preserving the producer.
 
+Windows CI detected a mismatch between the unresolved temporary directory
+in the line-ending test and the resolved production root. The test now
+uses the same root convention. The redirect check and kit bytes are
+unchanged. A clean build with Python 3.13.5 and SQLite 3.46.1 also matched
+the archive and recovered the 3.12 report while flagging both runtime
+differences.
+
 All 714 local tests passed. Two Python 3.12.14 builds matched ZIP SHA-256
 `929c2f2fd87ccf0f3b607026db9c4107393b85e4fc9b85af14bc1107a5e2025a`.
 Application source SHA-256 was
