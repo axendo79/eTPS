@@ -5,13 +5,15 @@ from pathlib import Path
 from .bundle import check, create
 
 
-def main():
+def main(*, protected_root=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("directory", type=Path, help="fresh output directory, or existing report for --check")
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--check", action="store_true", help="replay and compare every file without execution")
     mode.add_argument("--recover", metavar="SOURCE", type=Path, help="render from SOURCE without execution")
     args = parser.parse_args()
+    if protected_root is not None and args.directory.resolve().is_relative_to(protected_root):
+        parser.error("keep reports outside the kit directory")
     try:
         if args.check:
             print("Consistent bundle", check(args.directory))

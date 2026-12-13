@@ -11,6 +11,14 @@ for the current draft stack. New application reports support
 [offline verification and recovery](docs/applications/README.md#check-and-recover-new-runs)
 from their local task journals.
 
+## Portable offline development kit
+
+Build a local ZIP with `python -IBS tools/build_application_kit.py ../etps-kit.zip`.
+Use a fresh filename. Verify its digest and extract to a dedicated directory.
+The [kit instructions](docs/applications/KIT.md) cover preflight, offline
+execution and recovery. It contains the bounded application plan and its
+dependencies. It is an unsigned development preview.
+
 ## Practical application evaluation
 
 Run `python -B -m experiments.applications ../etps-trial-01` to create

@@ -115,6 +115,13 @@ the schedule, exits, delivery bytes and task predicates before rebuilding
 reports. Missing final boundaries suppress full-window rates. This format
 is separate from the v0.2 SQLite journal.
 
+The [portable kit builder](tools/build_application_kit.py) packages only
+the explicit application dependency list, license and operator notes.
+The [launcher](tools/application_launcher.py) checks the manifest before
+package imports under isolated Python. The trust anchor for archival
+distribution must be external to the ZIP. No package manager, background
+process, user configuration or live model dependency is required.
+
 ## Scope boundaries
 
 The standalone [opt-in answer contract](docs/v0.2/ANSWER_CONTRACT.md) supplies
