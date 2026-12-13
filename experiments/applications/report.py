@@ -2,13 +2,12 @@
 import base64
 from fractions import Fraction
 from html import escape
-import sqlite3
-import sys
 
 from experiments.instrumentation.evidence import encode
 from experiments.operations.controller import Controller, Window
 from experiments.operations.demo import development, MS
 from .harness import run
+from .provenance import runtime
 from .telemetry import ROUTES, mock_projections
 
 
@@ -18,7 +17,7 @@ def context():
     for submission in submissions:
         example.submit(submission)
     return {
-        "runtime": dict(python=sys.version.split()[0], platform=sys.platform, sqlite=sqlite3.sqlite_version),
+        "runtime": runtime(),
         "scope": "public deterministic software only",
         "observed": ["child exit and monotonic timestamps", "wait4 counters when available",
                      "worker lookup intervals", "OpenSCAD rendering log when present"],

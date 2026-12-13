@@ -1,5 +1,14 @@
 # eTPS v0.2 status
 
+## Assignment 011 offline run provenance (2026-12-13)
+
+The offline kit and source checkout now share an explicit Python file
+inventory. [Source comparison](applications/README.md#producing-source-and-environment)
+distinguishes compatible replay from identical sources without retroactively
+assigning identities. The final unsigned development preview verified nine
+of twelve exposed slots in one Linux run. This is an operational check.
+Independent evaluation and release approval are outstanding.
+
 ## Assignment 010 optional choice evidence (2026-12-13)
 
 An invalid imported forecast could hide the entire failed task and its

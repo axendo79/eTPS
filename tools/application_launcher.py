@@ -55,7 +55,9 @@ def doctor():
     finally:
         db.close()
     from experiments.applications.harness import cad_available
-    print(json.dumps(dict(manifest_sha256=MANIFEST_SHA256, python=sys.version.split()[0],
+    from experiments.applications.provenance import runtime
+    print(json.dumps(dict(manifest_sha256=MANIFEST_SHA256, source_sha256=runtime()["source_sha256"],
+                          python=sys.version.split()[0],
                           sqlite=sqlite3.sqlite_version, fts5=fts, wait4=hasattr(os, "wait4"),
                           openscad_executable_present=cad_available()),
                      sort_keys=True, indent=2))

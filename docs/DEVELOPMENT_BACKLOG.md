@@ -12,8 +12,29 @@ Keep a single writer and use independent review on changed behavior.
 | 007 | Bound dense recovery graph validation work | Preserve all legacy ordered findings and authoring rejections, check equivalence and scaling. | [#46](https://github.com/axendo79/eTPS/pull/46) |
 | 008 | Align offline telemetry validation | Both import paths must reject malformed final responses and inconsistent intervals. Preserve legacy text evidence. | [#47](https://github.com/axendo79/eTPS/pull/47) |
 | 009 | Reproducible offline release preparation | Exercise from a clean location without installed project packages. Verify contents, doctor output and recovery. | [#48](https://github.com/axendo79/eTPS/pull/48) |
-| 010 | Keep optional confidence errors from hiding task failures | Reviewer reproduced two different V/G results from equally invalid forecasts. Preserve structural validation and isolate the payload. | Implemented |
-| 011 | Identify the producing source during offline replay | A 009 run checks cleanly after changing journal code. Report the difference without rescoring or invalidating earlier evidence. | Next |
+| 010 | Keep optional confidence errors from hiding task failures | Reviewer reproduced two different V/G results from equally invalid forecasts. Preserve structural validation and isolate the payload. | [#49](https://github.com/axendo79/eTPS/pull/49) |
+| 011 | Identify the producing source during offline replay | A 009 run checks cleanly after changing journal code. Report the difference without rescoring or invalidating earlier evidence. | [Implemented](applications/README.md#producing-source-and-environment) |
+
+## Restart checkpoint
+
+The latest branch is `cloud/etps-run-provenance-011` on #49 at `c758175`.
+Resolve its exact head from Git, match that SHA to the draft and check
+the five job conclusions. The parent chain is #49 → #48 → #47 → #46 →
+#45 → #44. No parent has been merged by this work. See the
+[ledger](DEVELOPMENT_LEDGER.md) for baseline commits and build hashes.
+
+From a trusted checkout run the suite and build to a new file.
+
+```sh
+python -B -m unittest discover -s tests -v
+python -IBS tools/build_application_kit.py ../etps-kit-011.zip
+```
+
+Compare against the saved build digest before extraction. Follow the
+[kit instructions](applications/KIT.md) outside the checkout. If evidence
+changes, retain the original journal, identify the relevant source revision
+and reproduce using disposable records. Keep new adjudication, live
+execution and publication decisions below outside the development path.
 
 ## Review basis
 

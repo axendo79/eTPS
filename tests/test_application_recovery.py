@@ -7,7 +7,7 @@ from tempfile import TemporaryDirectory
 from unittest import TestCase
 from unittest.mock import patch
 
-from experiments.applications import bundle
+from experiments.applications import bundle, provenance
 from experiments.applications import harness as h
 
 
@@ -29,6 +29,37 @@ class RecoveryTests(TestCase):
             cls.raw = cls.files[bundle.JOURNAL]
             cls.records = [json.loads(line[65:]) for line in cls.raw.splitlines()]
             cls.receipt = bundle.check(dest)
+
+    def test_producer_identity_is_diagnostic_and_never_rewritten(self):
+        records = deepcopy(self.records)
+        runtime = records[0]["context"]["runtime"]
+        runtime["python"] = "previous"
+        files = runtime["module_sha256"]
+        files["experiments/applications/harness.py"] = "0"*64
+        with self.assertRaisesRegex(ValueError, "source identity"):
+            bundle.replay(rewrite(records))
+        runtime["source_sha256"] = provenance.fingerprint(files)
+        messages = []
+        replayed, _, _ = bundle.replay(rewrite(records), notify=messages.append)
+        self.assertEqual(replayed["runtime"], runtime)
+        self.assertIn("different (1 changed)", messages[0])
+        self.assertIn("python", messages[0])
+        del runtime["source_sha256"], runtime["module_sha256"]
+        older, _, _ = bundle.replay(rewrite(records), notify=messages.append)
+        self.assertIn("unavailable", messages[-1])
+        self.assertNotIn("source_sha256", older["runtime"])
+
+    def test_inventory_line_endings_and_source_change(self):
+        with TemporaryDirectory() as tmp, patch.object(provenance, "ROOT", Path(tmp)), \
+                patch.object(provenance, "MODULES", {"lib": "fixture"}):
+            path = Path(tmp) / "lib/fixture.py"
+            path.parent.mkdir()
+            path.write_bytes(b"x = 1\r\n")
+            windows = provenance.runtime()["source_sha256"]
+            path.write_bytes(b"x = 1\n")
+            self.assertEqual(provenance.runtime()["source_sha256"], windows)
+            path.write_bytes(b"x = 2\n")
+            self.assertNotEqual(provenance.runtime()["source_sha256"], windows)
 
     def test_replay_never_launches_and_recovers_rejected_outputs(self):
         with TemporaryDirectory() as temp, patch("subprocess.Popen", side_effect=AssertionError):

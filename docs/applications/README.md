@@ -33,6 +33,25 @@ and withholds the complete rate. The [saved pair](pair.stl) lets the suite
 check a measured delivery even without the engine. A missing binary cannot
 establish new rendering performance.
 
+## Producing source and environment
+
+Use a trusted checkout when running the builder. It imports the application
+inventory from that checkout. [The inventory](../../experiments/applications/provenance.py)
+is shared by local runs and the portable kit. Each normalized module hash
+is SHA-256 of file bytes with CRLF converted to LF. The source hash is
+SHA-256 of the UTF-8 compact sorted JSON mapping from relative module names
+to those hashes. Documentation, launcher and license are outside this
+module identity. The entire ZIP has a separate digest.
+
+From Assignment 011, reports record this information before starting the
+task window. Check and recovery print differences in source, Python,
+platform and SQLite separately from evidence verification. Earlier journals
+without these fields show source as unavailable. A mismatch is a diagnostic.
+Recovery preserves the recorded producer identity. Different predicates or
+report rendering can prevent exact replay, so retain the original kit.
+The identity covers files on disk at capture time. It cannot attest loaded
+bytecode, the renderer binary, device configuration or post-capture changes.
+
 ## Check and recover new runs
 
 Assignment 006 writes `tasks.jsonl` exclusively in a new directory. Each
