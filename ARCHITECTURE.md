@@ -88,6 +88,16 @@ artifact separately. Task reports reuse interval unions and finite-choice
 diagnostics from Assignment 002 without constructing artificial trials.
 There is no production import, discovery service or live provider call.
 
+[Assignment 004](docs/operations/README.md) adds a separate
+[operational controller](experiments/operations/). A fixed plan maps task
+IDs to agents, ordered sessions, clock windows, deadlines, predicates and
+optional reviewers. The controller takes snapshots of submitted journals,
+checks delivered bytes and reports V components and C diagnostics per task.
+It computes failure-inclusive G per complete window. Resources belong to
+a sampling scope, with no automatic per-agent attribution. Memory adapters
+only receive synthetic writes, queries and session boundaries. Local exports
+keep virtual schedules, provider clocks and host profiling separate.
+
 ## Scope boundaries
 
 The standalone [opt-in answer contract](docs/v0.2/ANSWER_CONTRACT.md) supplies

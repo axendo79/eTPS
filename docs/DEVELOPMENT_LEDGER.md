@@ -1,5 +1,25 @@
 # Development ledger
 
+## 2026-12-13 — Assignment 004
+
+Cloud branch `cloud/etps-operations-004` starts at the PR #42 head
+`1c263a1611f7e482d66af633cbe06c26e6f9c614`. Commit `84479e3` adds
+the operational controller, mock adapters, synthetic workflows, local
+exports, [reproducible report](operations/RESULTS.md) and 25 tests.
+Codex wrote the implementation and fixtures. Independent code review
+identified weaknesses in geometry and source parsing, review timing,
+generation denominators, early failure handling and mock record provenance.
+The new suite includes regressions for these cases.
+
+Cloud Linux Python 3.12.14 passed all 660 tests. Assignment 001 and 002
+reports regenerated unchanged, the Assignment 003 offline demo succeeded
+and the Assignment 004 Markdown matched the snapshot. Profiled JSON and
+OBJ export succeeded. Host CPU and peak RSS were available for the simulator.
+GPU and energy were unavailable. See the [guide](operations/README.md)
+for commands, limitations, affiliation and consolidated decisions. No
+private histories, protected evaluation materials, live models, deployments
+or accepted contract changes were involved.
+
 ## 2026-12-12 — Assignment 003
 
 Cloud branch `cloud/etps-instrumentation-003` starts at the verified PR #41

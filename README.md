@@ -6,6 +6,16 @@ Research into user reconstruction burden and model generation throughput.
 
 The preserved code baseline is `ea51ce82e011c7e65bdc43e9d5af923cdcec4897`. Its audit identified measurement defects; passing its self-tests does not establish benchmark validity. See [implementation limitations](docs/V0.1_STATUS.md).
 
+## Experimental operational measurement
+
+Run `python -B -m experiments.operations` to reproduce the
+[synthetic task report](docs/operations/RESULTS.md). The
+[controller guide](docs/operations/README.md) explains how to submit
+overlapping task journals, verify artifacts, compare six mock memory
+configurations and export Markdown or JSON. The eTPS author develops
+Nyx. These public fixtures establish no system advantage or productivity
+ranking.
+
 ## Experimental workflow instrumentation
 
 Run `python -B -m experiments.instrumentation --demo` to check PR #41's
