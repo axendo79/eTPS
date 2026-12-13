@@ -58,6 +58,17 @@ A frozen hash identifies content; confirmatory work requires independent externa
 
 The implemented offline controller consumes predeclared response bytes, journals public request history and follows the finite branch graph. It does not call a model or implement memory operations. SQLite stores exact source artifacts and all planned slots; aborted/incomplete attempts remain visible and cannot be silently repeated. See [offline runner limits and usage](docs/v0.2/OFFLINE_RUNNER.md).
 
+## Isolated validation experiments
+
+[experiments/validation.py](experiments/validation.py) builds synthetic
+in-memory records and calls the pure scorer. A separate final-value and
+budget check feeds [candidate diagnostics](experiments/candidates.py).
+The runner, replay, storage and production reports never import this package.
+The [assessment](docs/validation/ASSESSMENT.md) separates arithmetic
+verification from testing the meaning of a score. See the [compatibility
+notes](docs/validation/DECISIONS.md#compatibility-of-the-bounded-repairs)
+for the new authoring collision check and malformed timing rejection.
+
 ## Scope boundaries
 
 The standalone [opt-in answer contract](docs/v0.2/ANSWER_CONTRACT.md) supplies

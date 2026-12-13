@@ -2,6 +2,8 @@
 
 ## Current operative documents
 
+- [Foundational reassessment](validation/ASSESSMENT.md), [synthetic measurements](validation/RESULTS.md) and [decision register](validation/DECISIONS.md) cover the interpretation limits of RR and experimental eTPS.
+- [Development ledger](DEVELOPMENT_LEDGER.md) records the Cloud validation changes and reproduction steps.
 - [Contributor instructions](../AGENTS.md): current implementation context and required working rules for repository agents.
 - [Measurement contract, draft 4](v0.2/MEASUREMENT_CONTRACT.md): adopted byte accounting and experimental measurement policy; unimplemented requirements remain requirements.
 - [STATUS](STATUS.md): implementation and evidence state. Read dated appendices chronologically; old session statements such as "no commits" and ZIP delivery are historical, not the current repository state.

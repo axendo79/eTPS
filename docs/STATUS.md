@@ -1,5 +1,22 @@
 # eTPS v0.2 status
 
+## Foundational reassessment (2026-12-12)
+
+The [synthetic reassessment](validation/ASSESSMENT.md) falsifies universal
+eTPS ordering by elapsed cost or input cost per accepted completion. RR is
+determined by the full branch outcomes under fixed deterministic delivery.
+The [36 paired comparisons](validation/RESULTS.md) include four reversals
+against both objectives. These are constructed cases with stipulated clocks.
+No empirical system ranking follows.
+
+New admission blocks a nonterminal collision with the trial-end sentinel.
+Replay retains the old values with a finding. Malformed decode timing
+containers now raise InvalidRecord. The [decision register](validation/DECISIONS.md)
+batches the remaining scientific and architectural choices for review.
+The [development ledger](DEVELOPMENT_LEDGER.md) records scope and checks.
+TPS and RR stay primary under draft 4. All alternatives remain isolated.
+Historical calibration entries and corpus custody requirements still stand.
+
 ## Credential echo decoded check (2026-10-22)
 
 Under the maintainer ruling of 2026-10-22, the live adapter now checks literal raw bytes plus every decoded JSON string value and object key for credential echoes, reusing `credential_echo` and its existing timeout/body-withholding/export behavior; synthetic tests cover decoded detection and unchanged ordinary, non-JSON and malformed-response handling.
