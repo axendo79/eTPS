@@ -138,6 +138,12 @@ def validate(manifest, *, authoring=True):
             require(obligation["begin_after"] == obligation["source"], "pilot begin must follow establishment")
             require(obligation["end_before"] == "$trial_end" or obligation["end_before"] in nodes,
                     "unknown expiration event")
+            # A nonterminal with this ID expires the obligation in seen before
+            # interval() resolves the same sentinel to the terminal on replay.
+            if (obligation["end_before"] == "$trial_end" and "$trial_end" in nodes
+                    and nodes["$trial_end"]["kind"] != "terminal"):
+                require(not authoring, "nonterminal node shadows $trial_end")
+                findings.append({"code": "trial_end_collision", "obligation": oid})
             require(obligation["end_before"] != obligation["source"], "expiration equals establishment")
         else:
             # Compatibility for old exports only; new offline plans reject positions.
@@ -552,7 +558,8 @@ def score(manifest, record):
                 labels[-1].update(mode=mode, rules_applied=rules)
             usage = event.get("generation")
             if record.get("timing_convention") == "decode-v1":
-                usage = event.get("timing", {}).get("decode_generation")
+                timing = mapping(event.get("timing", {}), f"record.events[{index}].timing")
+                usage = timing.get("decode_generation")
             if usage is None:
                 generation_available = False
             else:

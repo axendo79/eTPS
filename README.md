@@ -6,6 +6,22 @@ Research into user reconstruction burden and model generation throughput.
 
 The preserved code baseline is `ea51ce82e011c7e65bdc43e9d5af923cdcec4897`. Its audit identified measurement defects; passing its self-tests does not establish benchmark validity. See [implementation limitations](docs/V0.1_STATUS.md).
 
+## Foundational validation
+
+**The experimental index can reward an extra failure.** On one fixed synthetic
+task at 41 TPS, a second miss raised eTPS from 82/3 to 30 while input rose
+from 30 to 41 bytes and completion time rose from three to four seconds.
+Both trials recovered correctly. The extra correction contained framing
+outside the state span. RR describes scripted bytes and does not establish
+semantic effort or independent memory retention.
+
+Read the [derivation and limitations](docs/validation/ASSESSMENT.md),
+[all paired orders](docs/validation/RESULTS.md), [candidate contracts and
+maintainer decisions](docs/validation/DECISIONS.md) and
+[development ledger](docs/DEVELOPMENT_LEDGER.md). Reproduce the synthetic
+tables with `python -B -m experiments.validation`. All timings are stipulated.
+No replacement metric, system ranking or historical rescoring is adopted.
+
 ## What v0.2 measures
 
 Report raw generation TPS and reconstruction ratio (RR) separately. Primary RR uses UTF-8 bytes (`utf8_bytes`), without normalization. RR measures the fraction of newly delivered user input attributable to authorized re-supply of previously established state. The benchmark defines retention obligations; the evaluated system cannot redefine them.
