@@ -1,5 +1,12 @@
 # eTPS v0.2 status
 
+## Assignment 008 offline response validation (2026-12-13)
+
+The [shared final-response checks](instrumentation/README.md#final-response-checks)
+close a discrepancy between experimental import paths for malformed
+completions, contradictory durations and nullable usage. The public
+application journal reproduced unchanged after the fix.
+
 ## Assignment 007 recovery graph validation (2026-12-13)
 
 Authoring detects duplicated grants without enumerating every path pair.

@@ -1,6 +1,7 @@
 """Content-minimizing JSON input and explicit measurement provenance."""
 from fractions import Fraction
 import json
+import math
 import os
 from pathlib import Path
 import re
@@ -49,7 +50,12 @@ def parse(raw):
     def reject(_):
         raise ValueError("nonfinite_number")
 
-    obj = json.loads(raw.decode("utf-8"), object_pairs_hook=unique, parse_constant=reject)
+    def finite(text):
+        number = float(text)
+        require(math.isfinite(number), "nonfinite_number")
+        return number
+
+    obj = json.loads(raw.decode("utf-8"), object_pairs_hook=unique, parse_constant=reject, parse_float=finite)
     require(isinstance(obj, dict))
     return obj
 

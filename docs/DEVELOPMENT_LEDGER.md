@@ -1,5 +1,17 @@
 # Development ledger
 
+## 2026-12-13 — 008 offline telemetry compatibility
+
+Branch `cloud/etps-telemetry-008` starts at #46 head `2f76a62`. Codex
+added [shared importer checks](instrumentation/README.md#final-response-checks)
+and cross-importer regressions. The original cases failed before repair.
+Independent review caught error-counter loss and a legacy text fallback
+accepting tagged chat completions. Both now have regression coverage.
+Run `python -B -m unittest discover -s tests -p test_offline_response_boundaries.py`.
+All eight cases and the existing instrumentation suite passed. Inputs
+were disposable records. No live requests, private records or changes
+to the accepted bridge contract were involved.
+
 ## 2026-12-13 — 007 dense recovery validation
 
 Branch `cloud/etps-graph-007` starts at #45 head `0bdfc16`. Codex optimized
