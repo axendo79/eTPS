@@ -159,6 +159,13 @@ The threshold curve filters actual answers by probability assigned to that
 choice, preserving deferrals. A missing forecast withholds the full confidence
 summary. An invalid forecast invalidates C without changing V or G.
 
+Pooled ECE can hide opposing errors within a bin. In the
+[executable example](../../tests/test_choice_isolation.py), three
+predictions of label zero at 75% confidence are correct and one prediction
+of label one at 75% is wrong. Pooled ECE is zero. Conditional errors are
+25 and 75 percentage points respectively. No label-specific calibration
+claim follows from a pooled result.
+
 ## What the comparisons show
 
 - In software, redundant retrieval added 1,024 context tokens and 9.6 seconds
