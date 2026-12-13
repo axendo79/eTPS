@@ -1,5 +1,24 @@
 # Development ledger
 
+## 2026-12-13 — Assignment 005
+
+Cloud branch `cloud/etps-applications-005` starts at PR #43 head
+`3c7377fb94dfaad570f7f4c1ac0890fda67b3233`. Commit `c753164` adds
+the application harness, storage and telemetry adapters, local report,
+[observations](applications/observations.json), [geometry](applications/pair.stl)
+and [separate smoke receipt](applications/nyx-smoke.json). Codex wrote
+the exposed development fixtures and implementation. Independent review
+prompted tests for inflated units, mismatched revisions, lost evidence,
+malformed final responses and missing receipt hashes.
+
+Cloud Linux Python 3.12.14 passed 682 tests, including 22 new tests.
+OpenSCAD 2021.01 rendered both modular pairs. A temporary Python 3.14.2
+runtime ran the optional pinned ProjectNyx client against a disposable
+store. No Nyx source changed. See the [guide](applications/README.md)
+for reproduction, limitations, affiliation, later authorization procedures
+and consolidated decisions. No private histories, protected inputs,
+live models, personal device deployment or accepted contract changes.
+
 ## 2026-12-13 — Assignment 004
 
 Cloud branch `cloud/etps-operations-004` starts at the PR #42 head

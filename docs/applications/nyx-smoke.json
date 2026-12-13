@@ -1,0 +1,15 @@
+{
+  "bundle_sha256": "d49846e720a2853630352e6b33f4bd294fc70629e93e2503aa6006e82ebba17c",
+  "commit": "d43d73401fc1fe7291953dbeb5400a6447e495d3",
+  "context_bytes": 424,
+  "process_ns": {
+    "ingest": 696839914,
+    "init": 624537132,
+    "review": 803264341
+  },
+  "projector": 3,
+  "python": "3.14.2",
+  "scope": "interoperability only",
+  "session_reopened": true,
+  "value_and_provenance_verified": true
+}

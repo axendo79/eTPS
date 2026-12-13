@@ -6,6 +6,16 @@ Research into user reconstruction burden and model generation throughput.
 
 The preserved code baseline is `ea51ce82e011c7e65bdc43e9d5af923cdcec4897`. Its audit identified measurement defects; passing its self-tests does not establish benchmark validity. See [implementation limitations](docs/V0.1_STATUS.md).
 
+## Practical application evaluation
+
+Run `python -B -m experiments.applications ../etps-trial-01` to create
+a fresh offline HTML report, JSON evidence and verified artifacts. The
+[application guide](docs/applications/README.md) covers Python, SQLite,
+OpenSCAD, the separate pinned Nyx interoperability check and mock inference
+adapters. The [sample run](docs/applications/observations.json) measures
+real software on public development inputs. It establishes no independent
+benchmark or AI productivity claim.
+
 ## Experimental operational measurement
 
 Run `python -B -m experiments.operations` to reproduce the

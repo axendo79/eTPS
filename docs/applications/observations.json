@@ -1,0 +1,607 @@
+{
+  "applications": {
+    "clock": "controller monotonic",
+    "elapsed_ns": 812075638,
+    "end_ns": 2390969373050,
+    "goodput": {
+      "denominator": 406037819,
+      "numerator": 4500000000
+    },
+    "occupied_ns": 809294576,
+    "start_ns": 2390157297412,
+    "tasks": [
+      {
+        "attempts": [
+          {
+            "bytes": 44,
+            "calls": [
+              {
+                "action": "patch",
+                "code": 0,
+                "cpu_ns": 198351000,
+                "elapsed_ns": 199899571,
+                "end_ns": 2390361289463,
+                "peak_rss_bytes": 16908288,
+                "sha256": "67d35a2b50e3150cb229dee328640e72574e04798fe7050159d267ae90451e4e",
+                "start_ns": 2390161389892,
+                "state": "exited"
+              },
+              {
+                "action": "regression",
+                "code": 0,
+                "cpu_ns": 205890000,
+                "elapsed_ns": 208106265,
+                "end_ns": 2390571074008,
+                "peak_rss_bytes": 16908288,
+                "sha256": "67d35a2b50e3150cb229dee328640e72574e04798fe7050159d267ae90451e4e",
+                "start_ns": 2390362967743,
+                "state": "exited"
+              }
+            ],
+            "proof": {
+              "cases": 201
+            },
+            "sha256": "67d35a2b50e3150cb229dee328640e72574e04798fe7050159d267ae90451e4e",
+            "state": "verified"
+          }
+        ],
+        "elapsed_ns": 412029375,
+        "end_ns": 2390571758871,
+        "mode": "unattended script",
+        "retries": 0,
+        "session": "f474cfea789e4b19a3d10167b5a49a21",
+        "start_ns": 2390159729496,
+        "state": "verified",
+        "task": "software",
+        "units": 1
+      },
+      {
+        "attempts": [
+          {
+            "bytes": 33,
+            "calls": [
+              {
+                "action": "extract",
+                "code": 0,
+                "cpu_ns": 161637000,
+                "elapsed_ns": 163049200,
+                "end_ns": 2390324864841,
+                "peak_rss_bytes": 16908288,
+                "sha256": "0e4beb0877431993fb5b023b17b96db7ff4ba06807e9f3ea575e410ba0ab7894",
+                "start_ns": 2390161815641,
+                "state": "exited"
+              }
+            ],
+            "proof": {},
+            "sha256": "0e4beb0877431993fb5b023b17b96db7ff4ba06807e9f3ea575e410ba0ab7894",
+            "state": "verified"
+          }
+        ],
+        "elapsed_ns": 164521502,
+        "end_ns": 2390325299114,
+        "mode": "unattended script",
+        "retries": 0,
+        "session": "3a6a93008611477c8d803d490d0709fd",
+        "start_ns": 2390160777612,
+        "state": "verified",
+        "task": "extract",
+        "units": 1
+      },
+      {
+        "attempts": [
+          {
+            "bytes": 65,
+            "calls": [
+              {
+                "action": "pool",
+                "code": 0,
+                "cpu_ns": 166505000,
+                "elapsed_ns": 172730237,
+                "end_ns": 2390336211258,
+                "peak_rss_bytes": 16908288,
+                "sha256": "101971cc00e106bc946f67521c6a7f46ca2c2da3832dd5ba433bf0eb959a706a",
+                "start_ns": 2390163481021,
+                "state": "exited"
+              }
+            ],
+            "proof": {},
+            "sha256": "101971cc00e106bc946f67521c6a7f46ca2c2da3832dd5ba433bf0eb959a706a",
+            "state": "verified"
+          }
+        ],
+        "elapsed_ns": 173608548,
+        "end_ns": 2390336561653,
+        "mode": "unattended script",
+        "retries": 0,
+        "session": "3b715ccd2036465f82143657a2b17752",
+        "start_ns": 2390162953105,
+        "state": "verified",
+        "task": "pool",
+        "units": 1
+      },
+      {
+        "attempts": [
+          {
+            "bytes": 178,
+            "calls": [
+              {
+                "action": "seed-sqlite",
+                "code": 0,
+                "cpu_ns": 107074000,
+                "elapsed_ns": 120366485,
+                "end_ns": 2390285315385,
+                "peak_rss_bytes": 16908288,
+                "sha256": "ce8cd225ada299e158626313a6632ef969fd41e13f1b237fe8f87cc25f1a4b70",
+                "start_ns": 2390164948900,
+                "state": "exited"
+              },
+              {
+                "action": "sqlite",
+                "code": 0,
+                "cpu_ns": 298194000,
+                "elapsed_ns": 303304695,
+                "end_ns": 2390588877106,
+                "peak_rss_bytes": 16908288,
+                "sha256": "252c387e61936a189caded77addc284c340d380130642f312ac0d6956100b94f",
+                "start_ns": 2390285572411,
+                "state": "exited"
+              }
+            ],
+            "proof": {},
+            "response_bytes": null,
+            "retrieval_ns": [
+              533280,
+              635239,
+              491020
+            ],
+            "sha256": "252c387e61936a189caded77addc284c340d380130642f312ac0d6956100b94f",
+            "state": "verified"
+          }
+        ],
+        "elapsed_ns": 424422871,
+        "end_ns": 2390589153732,
+        "mode": "unattended script",
+        "retries": 0,
+        "session": "c9c1ebda37bf47e9af12126e3905541f",
+        "start_ns": 2390164730861,
+        "state": "verified",
+        "task": "sqlite",
+        "units": 1
+      },
+      {
+        "attempts": [
+          {
+            "bytes": 178,
+            "calls": [
+              {
+                "action": "seed-fts5",
+                "code": 0,
+                "cpu_ns": 155275000,
+                "elapsed_ns": 160835074,
+                "end_ns": 2390486401413,
+                "peak_rss_bytes": 16908288,
+                "sha256": "e81309e8b093a4d54a7485a5bec19ac41940334479a3f2e4f9bed82fdd5ae3bd",
+                "start_ns": 2390325566339,
+                "state": "exited"
+              },
+              {
+                "action": "fts5",
+                "code": 0,
+                "cpu_ns": 137393000,
+                "elapsed_ns": 138950168,
+                "end_ns": 2390625594620,
+                "peak_rss_bytes": 16908288,
+                "sha256": "906551e6a15cd44ce38e97b37994274df49f0f475cfa47fce3061ab7233650f9",
+                "start_ns": 2390486644452,
+                "state": "exited"
+              }
+            ],
+            "proof": {},
+            "response_bytes": null,
+            "retrieval_ns": [
+              762258,
+              348592,
+              649347
+            ],
+            "sha256": "906551e6a15cd44ce38e97b37994274df49f0f475cfa47fce3061ab7233650f9",
+            "state": "verified"
+          }
+        ],
+        "elapsed_ns": 300519717,
+        "end_ns": 2390625864447,
+        "mode": "unattended script",
+        "retries": 0,
+        "session": "ac67ade2db0c476f92bb3104289e990c",
+        "start_ns": 2390325344730,
+        "state": "verified",
+        "task": "fts5",
+        "units": 1
+      },
+      {
+        "attempts": [
+          {
+            "bytes": 170,
+            "calls": [
+              {
+                "action": "seed-chronological",
+                "code": 0,
+                "cpu_ns": 155434000,
+                "elapsed_ns": 166697401,
+                "end_ns": 2390503503182,
+                "peak_rss_bytes": 16908288,
+                "sha256": "da6bf4bb660e8cb73ab540dedbb80588e5befb129021ee52d2325e824aafeac8",
+                "start_ns": 2390336805781,
+                "state": "exited"
+              },
+              {
+                "action": "chronological",
+                "code": 0,
+                "cpu_ns": 133167000,
+                "elapsed_ns": 134525310,
+                "end_ns": 2390638229975,
+                "peak_rss_bytes": 16908288,
+                "sha256": "3ed7d1b0f33bc1300899ffe958cb078f62c2c2bd4cf1fafe0264e7bd1dd8b587",
+                "start_ns": 2390503704665,
+                "state": "exited"
+              }
+            ],
+            "proof": null,
+            "response_bytes": null,
+            "retrieval_ns": [
+              627553,
+              210987,
+              156110
+            ],
+            "sha256": "3ed7d1b0f33bc1300899ffe958cb078f62c2c2bd4cf1fafe0264e7bd1dd8b587",
+            "state": "rejected"
+          }
+        ],
+        "elapsed_ns": 301892397,
+        "end_ns": 2390638490496,
+        "mode": null,
+        "retries": 0,
+        "session": "27e696a646854d579708c4e16df404fb",
+        "start_ns": 2390336598099,
+        "state": "rejected",
+        "task": "chronological",
+        "units": 0
+      },
+      {
+        "attempts": [
+          {
+            "bytes": 176,
+            "calls": [
+              {
+                "action": "seed-transitions",
+                "code": 0,
+                "cpu_ns": 168686000,
+                "elapsed_ns": 169944154,
+                "end_ns": 2390742155984,
+                "peak_rss_bytes": 16908288,
+                "sha256": "86a09ac960d10299fc83758f65db142ec4e928dfd456d6d8e8f2b0e9648007f8",
+                "start_ns": 2390572211830,
+                "state": "exited"
+              },
+              {
+                "action": "transitions",
+                "code": 0,
+                "cpu_ns": 200091000,
+                "elapsed_ns": 209213245,
+                "end_ns": 2390951639775,
+                "peak_rss_bytes": 16908288,
+                "sha256": "b7f7e913f4ea5b9d594bc092130c3b6f6bbcb3af950d5f8f29526262963f1c54",
+                "start_ns": 2390742426530,
+                "state": "exited"
+              }
+            ],
+            "proof": {},
+            "response_bytes": null,
+            "retrieval_ns": [
+              466965,
+              62049,
+              34013
+            ],
+            "sha256": "b7f7e913f4ea5b9d594bc092130c3b6f6bbcb3af950d5f8f29526262963f1c54",
+            "state": "verified"
+          }
+        ],
+        "elapsed_ns": 380100684,
+        "end_ns": 2390951914726,
+        "mode": "unattended script",
+        "retries": 0,
+        "session": "b6b8564e130b47a7b55bd3a2b2ba0eb8",
+        "start_ns": 2390571814042,
+        "state": "verified",
+        "task": "transitions",
+        "units": 1
+      },
+      {
+        "attempts": [
+          {
+            "bytes": 175,
+            "calls": [
+              {
+                "action": "seed-external",
+                "code": 0,
+                "cpu_ns": 172607000,
+                "elapsed_ns": 198329238,
+                "end_ns": 2390787773621,
+                "peak_rss_bytes": 16908288,
+                "sha256": "5ef2253f92f7bffcb60799f214225c02f02c577443b1f480b5f4a319a01bd0bd",
+                "start_ns": 2390589444383,
+                "state": "exited"
+              },
+              {
+                "action": "external",
+                "code": 0,
+                "cpu_ns": 177197000,
+                "elapsed_ns": 179835000,
+                "end_ns": 2390967793645,
+                "peak_rss_bytes": 17039360,
+                "sha256": "6d54ea22a85e36e6a51e3ea167be84a35b40de6ea81567cc8754ae5887ee6345",
+                "start_ns": 2390787958645,
+                "state": "exited"
+              }
+            ],
+            "proof": {},
+            "response_bytes": [
+              119,
+              117,
+              120
+            ],
+            "retrieval_ns": [
+              633806,
+              255646,
+              118313
+            ],
+            "sha256": "6d54ea22a85e36e6a51e3ea167be84a35b40de6ea81567cc8754ae5887ee6345",
+            "state": "verified"
+          }
+        ],
+        "elapsed_ns": 378835594,
+        "end_ns": 2390968089021,
+        "mode": "unattended script",
+        "retries": 0,
+        "session": "e9a8f2f4b80a4c42993217b55ddcae1a",
+        "start_ns": 2390589253427,
+        "state": "verified",
+        "task": "external",
+        "units": 1
+      },
+      {
+        "attempts": [
+          {
+            "bytes": 7302,
+            "calls": [
+              {
+                "action": "render",
+                "code": 0,
+                "cpu_ns": 124460000,
+                "elapsed_ns": 130446352,
+                "end_ns": 2390756606517,
+                "parameters_mm": {
+                  "gap": 2,
+                  "pin": 8,
+                  "thickness": 6,
+                  "width": 24
+                },
+                "peak_rss_bytes": 20971520,
+                "render_ms": 53,
+                "sha256": "f44108c9188855448a6678fcb3ce13cef19101817dbfd3b8e07a5a3e45d7dae5",
+                "start_ns": 2390626160165,
+                "state": "exited"
+              }
+            ],
+            "export_ns": 264501,
+            "proof": null,
+            "sha256": "f44108c9188855448a6678fcb3ce13cef19101817dbfd3b8e07a5a3e45d7dae5",
+            "state": "rejected",
+            "target_mm": {
+              "gap": 1,
+              "pin": 8,
+              "thickness": 6,
+              "width": 24
+            }
+          },
+          {
+            "bytes": 7302,
+            "calls": [
+              {
+                "action": "render",
+                "code": 0,
+                "cpu_ns": 84089000,
+                "elapsed_ns": 84516328,
+                "end_ns": 2390842940549,
+                "parameters_mm": {
+                  "gap": 1,
+                  "pin": 8,
+                  "thickness": 6,
+                  "width": 24
+                },
+                "peak_rss_bytes": 20971520,
+                "render_ms": 41,
+                "sha256": "8a53870bb5d4cfdda31923da2fbe218bb90c93f55505c6232df5f4deebdfd8b3",
+                "start_ns": 2390758424221,
+                "state": "exited"
+              }
+            ],
+            "export_ns": 149482,
+            "proof": {
+              "clearance_mm": 1,
+              "dimensions_mm": [
+                53,
+                24,
+                12
+              ],
+              "triangles": 60,
+              "volume_mm3": 6696.0
+            },
+            "sha256": "8a53870bb5d4cfdda31923da2fbe218bb90c93f55505c6232df5f4deebdfd8b3",
+            "state": "verified",
+            "target_mm": {
+              "gap": 1,
+              "pin": 8,
+              "thickness": 6,
+              "width": 24
+            }
+          }
+        ],
+        "elapsed_ns": 220189518,
+        "end_ns": 2390846115243,
+        "mode": "unattended script",
+        "retries": 1,
+        "session": "dd2797ad372242aca331f36b0fb1af7a",
+        "start_ns": 2390625925725,
+        "state": "verified",
+        "task": "cad",
+        "units": 1
+      },
+      {
+        "attempts": [
+          {
+            "bytes": 7345,
+            "calls": [
+              {
+                "action": "render",
+                "code": 0,
+                "cpu_ns": 111804000,
+                "elapsed_ns": 114832481,
+                "end_ns": 2390753847317,
+                "parameters_mm": {
+                  "gap": 2,
+                  "pin": 10,
+                  "thickness": 8,
+                  "width": 32
+                },
+                "peak_rss_bytes": 20971520,
+                "render_ms": 53,
+                "sha256": "11928d0eb3efe9aafc800ca16e663f2766094934bc7d59218b55a60895a64d84",
+                "start_ns": 2390639014836,
+                "state": "exited"
+              }
+            ],
+            "export_ns": 100217,
+            "proof": {
+              "clearance_mm": 2,
+              "dimensions_mm": [
+                69,
+                32,
+                16
+              ],
+              "triangles": 60,
+              "volume_mm3": 15616.0
+            },
+            "sha256": "11928d0eb3efe9aafc800ca16e663f2766094934bc7d59218b55a60895a64d84",
+            "state": "verified",
+            "target_mm": {
+              "gap": 2,
+              "pin": 10,
+              "thickness": 8,
+              "width": 32
+            }
+          }
+        ],
+        "elapsed_ns": 120116277,
+        "end_ns": 2390758659083,
+        "mode": "unattended script",
+        "retries": 0,
+        "session": "81e868adb19644409cf294e149d9e7c4",
+        "start_ns": 2390638542806,
+        "state": "verified",
+        "task": "cad-wide",
+        "units": 1
+      },
+      {
+        "attempts": [
+          {
+            "bytes": 17,
+            "calls": [
+              {
+                "action": "wrong",
+                "code": 0,
+                "cpu_ns": 146175000,
+                "elapsed_ns": 148346360,
+                "end_ns": 2390907273555,
+                "peak_rss_bytes": 17039360,
+                "sha256": "f1ea07a1e51a389c8de07120ae5c2e432e9dd8f4fbd6f92489f185b0523a3fd4",
+                "start_ns": 2390758927195,
+                "state": "exited"
+              }
+            ],
+            "proof": null,
+            "sha256": "f1ea07a1e51a389c8de07120ae5c2e432e9dd8f4fbd6f92489f185b0523a3fd4",
+            "state": "rejected"
+          }
+        ],
+        "elapsed_ns": 148788019,
+        "end_ns": 2390907484822,
+        "mode": null,
+        "retries": 0,
+        "session": "80c2a6829ef849e2a6a2234479d64ae1",
+        "start_ns": 2390758696803,
+        "state": "rejected",
+        "task": "wrong",
+        "units": 0
+      },
+      {
+        "attempts": [
+          {
+            "calls": [
+              {
+                "action": "interrupt",
+                "code": 9,
+                "cpu_ns": 121806000,
+                "elapsed_ns": 122504296,
+                "end_ns": 2390968957384,
+                "peak_rss_bytes": 17170432,
+                "start_ns": 2390846453088,
+                "state": "failed"
+              }
+            ],
+            "state": "failed"
+          }
+        ],
+        "elapsed_ns": 122876400,
+        "end_ns": 2390969024072,
+        "mode": null,
+        "retries": 0,
+        "session": "26babf30ee86480793d0fffa54ccbbe4",
+        "start_ns": 2390846147672,
+        "state": "failed",
+        "task": "interrupt",
+        "units": 0
+      }
+    ],
+    "unavailable": [],
+    "verified_observed": 9
+  },
+  "derived": [
+    "durations",
+    "digests",
+    "acceptance",
+    "mesh volume",
+    "occupied time",
+    "goodput"
+  ],
+  "observed": [
+    "child exit and monotonic timestamps",
+    "wait4 counters when available",
+    "worker lookup intervals",
+    "OpenSCAD rendering log when present"
+  ],
+  "runtime": {
+    "openscad": "2021.01",
+    "platform": "linux",
+    "python": "3.12.14",
+    "sqlite": "3.53.1"
+  },
+  "scope": "public deterministic software only",
+  "unavailable": [
+    "human effort",
+    "agent autonomy",
+    "device energy",
+    "GPU utilization",
+    "real model usage",
+    "isolated STL serialization time"
+  ]
+}
