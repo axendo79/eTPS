@@ -1,5 +1,16 @@
 # eTPS v0.2 status
 
+## Assignment 003 workflow instrumentation (2026-12-12)
+
+The [experimental recorder and adapters](instrumentation/README.md) measure
+controller-observed tasks and import explicitly supplied evidence. The public
+PR #41 tables reproduced and matched their pinned digest. Historical time
+and human assistance remain unknown. Disposable synthetic files exercise
+approval interruptions, recovery, usage, assistance and delivery checks.
+Cloud Python 3.12.14 passed 635 tests including 23 new methods. This work
+leaves accepted contracts and historical evidence intact. See the
+[consolidated review](instrumentation/README.md#consolidated-maintainer-review).
+
 ## Assignment 002 measurement frameworks (2026-12-12)
 
 The [isolated implementation](frameworks/README.md) exercises V, G and C
