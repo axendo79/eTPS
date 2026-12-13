@@ -1,5 +1,24 @@
 # Development ledger
 
+## 2026-12-12 — Assignment 002
+
+Branch `cloud/etps-frameworks-002` starts at the verified PR #40 head
+`f2eee461e4f69473a4cc11530f414af4a1802a12`. The draft targets the PR #40
+branch to isolate this assignment. Commit `1955a2e` records the [synthetic
+protocol](frameworks/PROTOCOL.md). Commit `ee542be` implements V, G and C,
+the workflows, [results](frameworks/RESULTS.md) and adversarial tests.
+The revised policy adds a rejected draft, human review and automated rerun
+to isolate rework when RR is zero. It was added during development after
+the first sweep. There was no held-out selection or validation.
+
+Codex developed the synthetic design and implementation. Cloud Linux
+Python 3.12.14 passed 25 new tests and 612 total tests. Reproduce with
+`python -B -m unittest discover -s tests -v` and
+`python -B -m experiments.frameworks`. JSON output adds per-slot detail.
+The [maintainer review](frameworks/README.md#consolidated-maintainer-review)
+collects decisions. No system was evaluated. Prior contracts, protected
+materials, historical measurements and production paths were left alone.
+
 ## 2026-12-12 — Foundational measurement repair
 
 Scope is axendo79/eTPS on Cloud branch `cloud/etps-foundational-validation`.

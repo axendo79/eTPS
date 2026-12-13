@@ -69,6 +69,16 @@ verification from testing the meaning of a score. See the [compatibility
 notes](docs/validation/DECISIONS.md#compatibility-of-the-bounded-repairs)
 for the new authoring collision check and malformed timing rejection.
 
+[Assignment 002](docs/frameworks/README.md) adds
+[experiments/frameworks](experiments/frameworks/) as a separate in-memory
+consumer of the pure scorer. Synthetic workflow definitions and independent
+artifact predicates live in `workflows.py`. The simulator supplies immutable
+trials. `measurement.py` validates serial schedules and calculates V and G.
+`calibration.py` receives first post-boundary decisions and optional forecasts
+for C. Only the comparison and report layers associate results with policy
+names. No production import, live adapter, database migration or rescore
+is required.
+
 ## Scope boundaries
 
 The standalone [opt-in answer contract](docs/v0.2/ANSWER_CONTRACT.md) supplies

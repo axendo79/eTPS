@@ -6,6 +6,20 @@ Research into user reconstruction burden and model generation throughput.
 
 The preserved code baseline is `ea51ce82e011c7e65bdc43e9d5af923cdcec4897`. Its audit identified measurement defects; passing its self-tests does not establish benchmark validity. See [implementation limitations](docs/V0.1_STATUS.md).
 
+## Experimental measurement frameworks
+
+Run `python -B -m experiments.frameworks` to reproduce the [synthetic
+comparisons](docs/frameworks/RESULTS.md). Add `--json` for per-slot evidence.
+Candidate V tracks resource use, intervention and continuity. G checks the
+delivered artifact and deadline before counting a completion. C reports
+chance-adjusted hits, calibration and risk at different coverage levels.
+
+Across four software tasks, a fixture reached 200 TPS and passed every
+answer check while delivering zero correct artifacts. Another required
+four seconds of human review with zero reconstruction bytes. These examples
+use stipulated telemetry. See the [methods, limitations and consolidated
+review](docs/frameworks/README.md). The accepted contract remains unchanged.
+
 ## Foundational validation
 
 **The experimental index can reward an extra failure.** On one fixed synthetic
