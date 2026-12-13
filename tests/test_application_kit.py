@@ -6,8 +6,10 @@ import subprocess
 import sys
 from tempfile import TemporaryDirectory
 from unittest import TestCase
+from unittest.mock import patch
 from zipfile import ZipFile
 
+from experiments.applications.provenance import runtime
 from tools.build_application_kit import build
 
 
@@ -25,6 +27,13 @@ class KitTests(TestCase):
     def cli(self, *args, check=True):
         return subprocess.run([sys.executable, "-IBS", str(self.kit / "run.py"), *args],
                               cwd=self.lab, capture_output=True, check=check, timeout=90)
+
+    def test_foreign_checkout_cannot_supply_sources(self):
+        other = self.lab / "other.zip"
+        with patch("experiments.applications.provenance.ROOT", self.lab):
+            with self.assertRaisesRegex(ValueError, "another checkout"):
+                build(other)
+        self.assertFalse(other.exists())
 
     def test_repeatable_exact_inventory(self):
         self.assertEqual(self.digest, build(self.lab / "other.zip"))
@@ -46,8 +55,12 @@ class KitTests(TestCase):
         info = json.loads(self.cli("--doctor").stdout)
         self.assertIs(type(info["fts5"]), bool)
         self.assertEqual(info["manifest_sha256"], sha256((self.kit / "manifest.json").read_bytes()).hexdigest())
+        self.assertEqual(info["source_sha256"], runtime()["source_sha256"])
         self.cli("run one")
+        data = json.loads((self.lab / "run one/report.json").read_bytes())
+        self.assertEqual(data["runtime"]["source_sha256"], info["source_sha256"])
         first = self.cli("--check", "run one").stdout
+        self.assertIn(b"Application source matching", first)
         self.kit = self.kit.rename(self.lab / "moved")
         self.cli("--recover", "run one", "copy")
         self.assertEqual(first, self.cli("--check", "copy").stdout)

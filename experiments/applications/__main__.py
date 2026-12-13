@@ -16,9 +16,9 @@ def main(*, protected_root=None):
         parser.error("keep reports outside the kit directory")
     try:
         if args.check:
-            print("Consistent bundle", check(args.directory))
+            print("Consistent bundle", check(args.directory, notify=print))
         else:
-            create(args.directory, args.recover)
+            create(args.directory, args.recover, notify=print)
             print("Report written to", args.directory / "index.html")
     except (OSError, ValueError, TypeError, LookupError, ArithmeticError, RecursionError, AttributeError) as exc:
         parser.exit(1, f"Report operation failed ({type(exc).__name__}). "

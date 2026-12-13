@@ -1,5 +1,31 @@
 # Development ledger
 
+## 2026-12-13 — 011 source identity and handoff
+
+Branch `cloud/etps-run-provenance-011` starts at #49 head `c758175`.
+Codex reproduced the lack of producer identification across a changed
+source tree. The kit and checkout now share one normalized application
+inventory. Independent review caught foreign-checkout imports in the
+builder. Tests cover that mismatch, source changes, CRLF normalization,
+older journals, identity consistency and recovery preserving the producer.
+
+Windows CI detected a mismatch between the unresolved temporary directory
+in the line-ending test and the resolved production root. The test now
+uses the same root convention. The redirect check and kit bytes are
+unchanged. A clean build with Python 3.13.5 and SQLite 3.46.1 also matched
+the archive and recovered the 3.12 report while flagging both runtime
+differences.
+
+All 714 local tests passed. Two Python 3.12.14 builds matched ZIP SHA-256
+`929c2f2fd87ccf0f3b607026db9c4107393b85e4fc9b85af14bc1107a5e2025a`.
+Application source SHA-256 was
+`7c72cf35158ccda2530d64eba779dadfd3a14292f0ffcb36d843e096ec3da069`.
+An isolated Cloud run verified nine slots out of twelve in 662,299,199 ns.
+The exact report recovered byte for byte, and the 009 run rechecked
+with unavailable source attribution. These timings include checkpoint
+overhead and cannot be compared to earlier windows as a speedup.
+See [the decision register](DEVELOPMENT_BACKLOG.md) before resuming.
+
 ## 2026-12-13 — 010 choice payload isolation
 
 Branch `cloud/etps-choice-isolation-010` starts at #48 head `76e02a7`.

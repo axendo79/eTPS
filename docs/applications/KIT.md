@@ -30,6 +30,15 @@ The launcher checks for missing, changed or additional files before loading
 the application. If this fails, use a new extraction from a verified ZIP.
 Keep the exact kit with its journal. Retain the doctor output separately.
 
+The doctor shows two identities. The manifest digest covers packaged
+content listed in the manifest, including the license and instructions.
+The source digest covers the LF-normalized application modules. The same
+source digest appears under `runtime` in new reports. Check and recovery
+compare it with the current modules and report differences separately
+from file consistency. Earlier journals have no source digest. Matching
+source cannot attest the process, interpreter, OpenSCAD binary or host.
+For repeatable recovery retain the original trusted ZIP and environment.
+
 The doctor reports SQLite, an in-memory FTS5 probe, availability of
 per-process wait accounting and the presence of an executable at the
 approved OpenSCAD path `/usr/bin/openscad`. It makes no rendering claim.

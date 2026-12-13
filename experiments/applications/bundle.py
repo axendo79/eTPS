@@ -6,6 +6,7 @@ from pathlib import Path
 
 from experiments.instrumentation.evidence import encode, natural, parse, read, require
 from .harness import PLAN, check_window, run, summarize
+from .provenance import compare
 from .report import assemble, context, html
 
 FORMAT = "etps-applications/1"
@@ -32,7 +33,7 @@ def record_run(stream):
     run(record=append)
 
 
-def replay(raw):
+def replay(raw, *, notify=None):
     """Recover through the last complete LF. Never accept a malformed committed frame."""
     lines = raw.split(b"\n")
     tail = lines.pop()
@@ -46,6 +47,9 @@ def replay(raw):
     header, start_record, *entries = records
     require(header["format"] == FORMAT and header["plan"] == list(PLAN)
             and set(start_record) == {"start_ns"} and natural(start_record["start_ns"]), "wrong plan")
+    comparison = compare(header["context"]["runtime"])
+    if notify is not None:
+        notify(comparison)
     start = start_record["start_ns"]
     ended = bool(entries and set(entries[-1]) == {"end_ns"})
     if ended:
@@ -70,8 +74,8 @@ def replay(raw):
     return data, artifacts, previous.hex()
 
 
-def outputs(raw):
-    data, artifacts, chain = replay(raw)
+def outputs(raw, *, notify=None):
+    data, artifacts, chain = replay(raw, notify=notify)
     for name in PLAN:
         if name in artifacts:
             yield name + (".stl" if name.startswith("cad") else ".txt"), artifacts[name]
@@ -86,22 +90,22 @@ def journal(folder):
     return read(folder / JOURNAL)
 
 
-def check(folder):
+def check(folder, *, notify=None):
     raw = journal(folder)
     require(raw.endswith(b"\n"), "torn journal")
     names = {JOURNAL}
-    for name, expected in outputs(raw):
+    for name, expected in outputs(raw, notify=notify):
         require(read(folder / name) == expected, "report or artifact mismatch")
         names.add(name)
     require({p.name for p in folder.iterdir()} == names, "unexpected report files")
     return expected.decode().strip()
 
 
-def create(folder: Path, source: Path | None = None):
+def create(folder: Path, source: Path | None = None, *, notify=None):
     """Reserve a fresh output directory. Preserve any interrupted run for recovery."""
     if source is not None:
         raw = journal(source)
-        replay(raw)
+        replay(raw, notify=notify)
         require(not folder.resolve().is_relative_to(source.resolve()), "destination inside source")
     folder.mkdir(exist_ok=False)
     with (folder / JOURNAL).open("xb") as stream:

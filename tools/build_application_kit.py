@@ -5,34 +5,24 @@ import json
 from pathlib import Path
 from zipfile import ZipFile, ZipInfo
 
-ROOT = Path(__file__).resolve().parents[1]
-# Include just the runtime dependency closure for the public application plan.
-MODULES = {
-    "etps_v02": "__init__ scorer limits answer_tolerance set_answers dimension_accuracy boundary_delivery timing",
-    "experiments": "__init__ candidates",
-    "experiments/frameworks": "__init__ measurement calibration workflows",
-    "experiments/operations": "__init__ controller demo artifacts memory resources",
-    "experiments/instrumentation": "__init__ adapters evidence journal verification",
-    "experiments/applications": "__init__ __main__ bundle geometry harness report storage telemetry worker",
-}
+# The checkout and extracted kit share a single explicit source inventory.
+if __name__ == "__main__":
+    import sys
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-
-def source(name):
-    path = ROOT / name
-    if path.is_symlink() or not path.is_file() or not path.resolve().is_relative_to(ROOT):
-        raise ValueError("Missing or redirected kit input")
-    return path.read_bytes().replace(b"\r\n", b"\n")
+from experiments.applications import provenance
 
 
 def build(path):
-    contents = {f"{folder}/{module}.py": source(f"{folder}/{module}.py")
-                for folder, modules in MODULES.items() for module in modules.split()}
-    contents.update({"LICENSE": source("LICENSE"), "README.md": source("docs/applications/KIT.md")})
+    if provenance.ROOT != Path(__file__).resolve().parents[1]:
+        raise ValueError("application source belongs to another checkout")
+    contents = provenance.modules()
+    contents.update({"LICENSE": provenance.source("LICENSE"), "README.md": provenance.source("docs/applications/KIT.md")})
     files = {name: {"sha256": sha256(data).hexdigest(), "bytes": len(data)}
              for name, data in contents.items()}
     manifest = (json.dumps(files, indent=2, sort_keys=True) + "\n").encode()
     contents["manifest.json"] = manifest
-    contents["run.py"] = source("tools/application_launcher.py").replace(
+    contents["run.py"] = provenance.source("tools/application_launcher.py").replace(
         b"REPLACED_BY_KIT_BUILDER", sha256(manifest).hexdigest().encode())
     # Stored entries have stable metadata and no platform-specific compression differences.
     with ZipFile(path, "x") as archive:

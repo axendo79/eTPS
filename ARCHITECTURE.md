@@ -122,6 +122,11 @@ package imports under isolated Python. The trust anchor for archival
 distribution must be external to the ZIP. No package manager, background
 process, user configuration or live model dependency is required.
 
+The [source inventory](experiments/applications/provenance.py) is common
+to kit assembly and application journals. A source discrepancy is a separate
+diagnostic from internal report consistency. History without module hashes
+remains unattributed. No journal-provided path is opened to compare sources.
+
 ## Scope boundaries
 
 The standalone [opt-in answer contract](docs/v0.2/ANSWER_CONTRACT.md) supplies
