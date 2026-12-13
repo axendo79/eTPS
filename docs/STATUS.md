@@ -1,5 +1,17 @@
 # eTPS v0.2 status
 
+## Assignment 002 measurement frameworks (2026-12-12)
+
+The [isolated implementation](frameworks/README.md) exercises V, G and C
+on four synthetic workflows, 12 policies and four slots per policy and
+workflow. [Results](frameworks/RESULTS.md) separate scripted acceptance
+from verified artifacts, terminal latency, assisted recovery, rework,
+retrieval and forecast performance. Cloud Python 3.12.14 passed 612 tests,
+including 25 new methods. No live model, private workload or empirical
+performance claim is involved. The accepted scorer and prior results stand.
+[One review](frameworks/README.md#consolidated-maintainer-review) collects
+the outstanding scientific and architectural choices.
+
 ## Foundational reassessment (2026-12-12)
 
 The [synthetic reassessment](validation/ASSESSMENT.md) falsifies universal

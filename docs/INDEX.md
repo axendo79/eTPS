@@ -2,6 +2,7 @@
 
 ## Current operative documents
 
+- [Assignment 002 frameworks](frameworks/README.md), [synthetic protocol](frameworks/PROTOCOL.md) and [comparative measurements](frameworks/RESULTS.md) document isolated development candidates.
 - [Foundational reassessment](validation/ASSESSMENT.md), [synthetic measurements](validation/RESULTS.md) and [decision register](validation/DECISIONS.md) cover the interpretation limits of RR and experimental eTPS.
 - [Development ledger](DEVELOPMENT_LEDGER.md) records the Cloud validation changes and reproduction steps.
 - [Contributor instructions](../AGENTS.md): current implementation context and required working rules for repository agents.
