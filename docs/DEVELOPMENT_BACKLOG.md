@@ -8,9 +8,9 @@ Keep a single writer and use independent review on changed behavior.
 
 | Order | Work | Evidence or exit condition | State |
 | --- | --- | --- | --- |
-| 006 | Recoverable application evidence and replay integrity | Reproduce exit-9 relabeling and interrupted export. Recheck deliveries and failures without running children. | Implemented |
-| 007 | Bound dense recovery graph validation work | Preserve all legacy ordered findings and authoring rejections, check equivalence and scaling. | Next |
-| 008 | Align offline telemetry validation | Both import paths must reject malformed final responses and inconsistent intervals. Preserve legacy text evidence. | Ready |
+| 006 | Recoverable application evidence and replay integrity | Reproduce exit-9 relabeling and interrupted export. Recheck deliveries and failures without running children. | [#45](https://github.com/axendo79/eTPS/pull/45) |
+| 007 | Bound dense recovery graph validation work | Preserve all legacy ordered findings and authoring rejections, check equivalence and scaling. | [Implemented](RECOVERY_GRAPH.md) |
+| 008 | Align offline telemetry validation | Both import paths must reject malformed final responses and inconsistent intervals. Preserve legacy text evidence. | Next |
 | 009 | Reproducible offline release preparation | Exercise from a clean location without installed project packages. Verify contents, doctor output and recovery. | Ready |
 
 ## Review basis

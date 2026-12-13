@@ -1,5 +1,12 @@
 # eTPS v0.2 status
 
+## Assignment 007 recovery graph validation (2026-12-13)
+
+Authoring detects duplicated grants without enumerating every path pair.
+Replay retains complete historical findings. [Evidence](RECOVERY_GRAPH.md)
+includes traced peak memory, both slower controls and semantic equivalence.
+The scorer module identity changes. Measurement policy remains unchanged.
+
 ## Assignment 006 application recovery (2026-12-13)
 
 The application CLI now records per-task evidence, verifies bundles and
