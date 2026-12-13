@@ -142,6 +142,7 @@ class Execution(unittest.TestCase):
             subprocess.run(cmd, check=True, capture_output=True)
             data = json.loads((dest/"report.json").read_bytes())
             page = (dest/"index.html").read_text(encoding="utf-8")
+            self.assertEqual(html(data), page)
             self.assertNotIn("artifact_base64", page)
             self.assertNotIn("<script", page)
             self.assertIn("Content-Security-Policy", page)

@@ -98,6 +98,16 @@ a sampling scope, with no automatic per-agent attribution. Memory adapters
 only receive synthetic writes, queries and session boundaries. Local exports
 keep virtual schedules, provider clocks and host profiling separate.
 
+[Assignment 005](docs/applications/README.md) runs
+[fixed child applications](experiments/applications/) in temporary
+workspaces. A controller measures concurrent attempts, process exits
+and scoped resource counters. It independently evaluates collected
+artifacts and retains failed attempts. The offline report separates
+these measurements from earlier scripted intervention examples and
+mock inference responses. The optional pinned Nyx client has a separate
+entry point, store and evidence record. Neither its timings nor the mock
+responses feed application goodput.
+
 ## Scope boundaries
 
 The standalone [opt-in answer contract](docs/v0.2/ANSWER_CONTRACT.md) supplies

@@ -9,7 +9,7 @@ from experiments.instrumentation.evidence import encode
 from experiments.operations.controller import Controller, Window
 from experiments.operations.demo import development, MS
 from .harness import run
-from .telemetry import mock_projections
+from .telemetry import ROUTES, mock_projections
 
 
 def collect(artifacts=None):
@@ -131,7 +131,7 @@ The separate copy excludes durability guarantees. No isolated serializer timing 
                      ([name, r["prompt_tokens"]["value"], r["output_tokens"]["value"],
                        ms(r["prompt_ns"]["value"]), ms(r["generation_ns"]["value"]),
                        number(r["generation_tps"]["value"]), r["reported_tps"]["value"]]
-                      for name, r in data["in_process_mocks_only"].items())),
+                      for name in ROUTES for r in [data["in_process_mocks_only"][name]])),
                """<p>Illustrative response fields only. No provider speed comparison is possible.</p></details>
 <details><summary>Session IDs, evidence and exact values</summary><pre>""",
                escape(encode(data)), """</pre></details><p>The eTPS author also develops Nyx.

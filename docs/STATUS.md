@@ -1,5 +1,18 @@
 # eTPS v0.2 status
 
+## Assignment 005 practical applications (2026-12-13)
+
+The [executable harness](applications/README.md) observed nine verified
+deliveries in twelve planned slots over 812.076 ms on Cloud Linux.
+The run includes a failed CAD iteration, a chronological retrieval miss,
+a rejected success claim and a process failure. The separate public
+ProjectNyx Assignment 003 smoke test verified the recalled value and
+receipt hash in a fresh process. The eTPS author develops Nyx. This
+interoperability check supplies no comparative evidence. Inference
+adapters used mock responses. No live evaluation or contract adoption.
+[Maintainer review](applications/README.md#consolidated-maintainer-review)
+remains open.
+
 ## Assignment 004 operational measurement (2026-12-13)
 
 The [controller and adapters](operations/README.md) are experimental.
