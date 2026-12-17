@@ -88,3 +88,7 @@ Joshua Holliday authors eTPS and develops Nyx. The same independent
 acceptance criteria must permit unfavorable results. See the
 [application review](applications/README.md#consolidated-maintainer-review)
 and [earlier operational decisions](operations/README.md#consolidated-maintainer-review).
+
+## Synthetic handoff evidence
+
+The [December trials](continuity-trials.md) preserve failed answers and distinguish delivery from uptake. Existing decision gates still apply.
