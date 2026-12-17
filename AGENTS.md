@@ -20,3 +20,32 @@ Implementation: v0.1 at baseline `ea51ce82e011c7e65bdc43e9d5af923cdcec4897` rema
 `scorer.py`: old arithmetic; `task_validator.py`: endpoint demo; `logger.py`: SQLite storage; `seit.py`: old companion calculations; `user_profile.py` and `leaderboard.py`: ancillary legacy utilities. Their existence does not imply complete v0.2 behavior. Preserve SQLite/raw-SQL conventions and old constants until versioned implementation work is authorized.
 
 Update documentation with actual behavior and evidence. Model-authored proposals and paper cases must remain labeled. Earlier instructions are preserved under `docs/history/v0.1/`; they do not override the current contract or user directions.
+
+## Recovery for a fresh agent
+
+At 17 December 2026 main c2e43bc is the merged reference. The application
+experiments are stacked from #40 through #50 at 28249e3 on
+cloud/etps-run-provenance-011. Gate 3 and telemetry proposals #38 and #39
+are independent. Verify bases before treating any of these as shipped.
+
+Follow the reading list above and [status](docs/STATUS.md). From a complete
+checkout run `python -B -m unittest discover -s tests -v` and
+`python -B -m etps_v02.examples`. Synthetic tests need no model endpoint.
+Keep legacy arithmetic out of v0.2. Input bytes measure designated
+reconstruction while generation rate measures output. Neither establishes
+completed work. Keep failed attempts visible.
+
+Next check one synthetic example against its measurement contract and record
+first versus terminal results. Isolate the authoring role. The owner must
+resolve independent custody, mapping, measurement policy and authorization
+for new workloads before any confirmatory use.
+
+## Close every development assignment
+
+Update the current status and recovery notes before closing work. Record
+base and development revisions, changes, failed and rejected alternatives
+with reasons, checks and skips, dependencies, unresolved risks, owner
+decisions and the smallest safe next step. Preserve previous findings.
+Separate proposal, authorization, implementation and verification. Exclude
+private records and credentials. For read-only tasks provide the update
+separately and flag pending documentation. A handoff grants no authority.
