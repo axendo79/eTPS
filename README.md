@@ -39,6 +39,12 @@ configurations and export Markdown or JSON. The eTPS author develops
 Nyx. These public fixtures establish no system advantage or productivity
 ranking.
 
+For a [planned memory comparison](docs/DEVELOPMENT_BACKLOG.md#memory-comparison),
+distinguish a returned record from a correct first answer. The
+[development exercise](experiments/operations/memory.py) chooses the
+highest matching revision itself. Its scripted recovery cannot establish
+how a model uses competing records.
+
 ## Experimental workflow instrumentation
 
 Run `python -B -m experiments.instrumentation --demo` to check PR #41's

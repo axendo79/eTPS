@@ -48,6 +48,32 @@ inline review thread on #40–44 at intake. The backlog draws on actual
 failures and the existing hardening notes. Private, protected or sealed
 materials remain outside review.
 
+## Memory comparison
+
+Pending the measurement and bridge decisions below, use the
+[operations fixture](../experiments/operations/memory.py) to check one
+changed value across a session boundary. Verify record identity and
+revision before interpreting the answer. The external adapter supplies
+records. A caller that selects the maximum revision has already performed
+part of the task. Keep that result separate from unassisted model uptake.
+
+Before a wider trial, fix unseen synthetic cases, repeat counts, evidence
+limits, acceptance, allowed recovery and cost boundaries. Compare reset,
+full verbatim history, the last two records, exact lookup and Nyx under
+the same ceiling. Retain each attempt, including missing measurements.
+Separate retrieval hits, evidence sent, first-answer accuracy, correction
+retention, eventual success, user resupply, false commitments and false
+reminders. Reject a comparison with unequal help or omitted failures.
+Require wider context or another pass to justify its added cost against
+ordinary recall. Nyx can lose.
+
+Keep [reconstruction obligations](v0.2/MEASUREMENT_CONTRACT.md) separate
+from prompt volume. Record lookup time, provider TTFT and generation
+rate, and independently timed end-to-end latency with their respective
+boundaries. [Offline telemetry](../experiments/applications/telemetry.py)
+can project explicit final-response fields. Missing fields stay unknown.
+Do not add overlapping intervals or infer user effort from token counts.
+
 ## Consolidated maintainer decisions
 
 | Area | Decision that remains open | Current constraint |
