@@ -138,3 +138,12 @@ No global startup memory, independent authorization or automatic workflow
 is demonstrated. All four logs verified before and after, with unchanged
 pinned evidence. Next review the incorrect grant and distinguish unsupported
 decisions from noncanonical strings before authorizing any larger study.
+
+## Decision Integrity follow-up
+
+The audit of the saved handoff confirmed a numerical false approval in
+the full-context arm. The receiver reported the corrected limit of 19,
+answered that 30 fit and kept publication blocked. The original scores
+and flags stand. The [predeclared follow-up](decision-integrity.md)
+separates this arithmetic check from evidence delivery, interpretation
+and the combined synthetic decision.

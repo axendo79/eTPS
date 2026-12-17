@@ -51,3 +51,12 @@ decisions and the smallest safe next step. Preserve previous findings.
 Separate proposal, authorization, implementation and verification. Exclude
 private records and credentials. For read-only tasks provide the update
 separately and flag pending documentation. A handoff grants no authority.
+
+## Decision Integrity recovery
+
+Read the [trial methods and recovery](docs/decision-integrity.md) alongside
+the December trials. In the earlier full-context handoff, a receiver
+reported the corrected cap of 19 and incorrectly said 30 fit. Publication
+stayed blocked. Keep the numerical error, format flags and publication
+authority distinct. Use the frozen trial evidence for read-only review,
+preserve attempted slots, and refer outstanding approvals to the maintainer.

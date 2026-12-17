@@ -17,9 +17,11 @@ Keep a single writer and use independent review on changed behavior.
 
 ## Restart checkpoint
 
-The latest branch is `cloud/etps-run-provenance-011` on #49 at `c758175`.
-Resolve its exact head from Git, match that SHA to the draft and check
-the five job conclusions. The parent chain is #49 → #48 → #47 → #46 →
+At this checkpoint, draft #50 on `cloud/etps-run-provenance-011` is at
+`28249e3`. Its parent draft #49 is recorded at `c758175`.
+
+Resolve the exact head and base from Git, match them to the drafts and check
+the five job conclusions. The draft chain is #50 → #49 → #48 → #47 → #46 →
 #45 → #44. No parent has been merged by this work. See the
 [ledger](DEVELOPMENT_LEDGER.md) for baseline commits and build hashes.
 
@@ -92,3 +94,12 @@ and [earlier operational decisions](operations/README.md#consolidated-maintainer
 ## Synthetic handoff evidence
 
 The [December trials](continuity-trials.md) preserve failed answers and distinguish delivery from uptake. Existing decision gates still apply.
+
+## Decision Integrity follow-up
+
+The [predeclared development trial](decision-integrity.md) addresses the
+prior mismatch between a recalled cap and a numerical decision. Review
+results by arm, including missing attempts, numerical errors and final
+decision errors. Treat the offline checks as diagnostics. Any use in a live
+decision path, any measurement-policy change and any confirmatory work
+remain owner decisions under the gates above.

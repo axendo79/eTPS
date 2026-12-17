@@ -45,6 +45,11 @@ distinguish a returned record from a correct first answer. The
 highest matching revision itself. Its scripted recovery cannot establish
 how a model uses competing records.
 
+The [Decision Integrity trial](docs/decision-integrity.md) follows a synthetic
+handoff in which a model reported the corrected limit and still said an
+over-limit request fit. It measures evidence delivery, interpretation,
+numerical fit and the final decision separately.
+
 ## Experimental workflow instrumentation
 
 Run `python -B -m experiments.instrumentation --demo` to check PR #41's
